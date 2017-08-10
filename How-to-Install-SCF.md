@@ -1,14 +1,26 @@
-## Table Of Contents
+## Table of Contents
+<!-- TOC -->
 
-* [Requirements for Kubernetes](#requirements-for-kubernetes)
-* [Verifying the Kube](#verifying-the-kube)
-* [Kube DNS](#kube-dns)
-* [Storage Classes](#storage-classes)
-* [SUSE Web UI](#suse-web-ui)
-* [Helm installation](#helm-installation)
-* [Installation and deployment via helm, including the generation of certs](#installation-and-deployment-via-helm-including-the-generation-of-certs)
-* [Removal and Cleanup via helm](#removal-and-cleanup-via-helm)
-* [CF documentation](#cf-documentation)
+- [Table Of Contents](#table-of-contents)
+- [Requirements for Kubernetes](#requirements-for-kubernetes)
+- [Verifying Kubernetes](#verifying-kubernetes)
+- [Kube DNS](#kube-dns)
+- [Storage Classes](#storage-classes)
+- [SUSE Web UI](#suse-web-ui)
+- [Helm installation](#helm-installation)
+- [SCF Installation](#scf-installation)
+    - [Downloading the archive](#downloading-the-archive)
+    - [Choosing a Storage Class](#choosing-a-storage-class)
+    - [Create custom certificates](#create-custom-certificates)
+    - [Configuring the deployment](#configuring-the-deployment)
+    - [Deploy Using Helm](#deploy-using-helm)
+    - [Testing the Deployment](#testing-the-deployment)
+    - [Abridged version of the above](#abridged-version-of-the-above)
+    - [Notes on CaaSP](#notes-on-caasp)
+- [Removal and Cleanup via helm](#removal-and-cleanup-via-helm)
+- [CF documentation](#cf-documentation)
+
+<!-- /TOC -->
 
 ## Requirements for Kubernetes
 
@@ -17,26 +29,21 @@ The various machines (`api`, `kube`, and `node`) of the kubernetes cluster must 
 * Kubernetes API versions 1.5.x-1.6.x
 * Kernel parameters `swapaccount=1`
 * `docker info` must not show `aufs` as the storage driver.
-* `kube-dns` must be be running and `4/4 ready`. See section [Kube DNS](#kube-dns).
+* `kube-dns` must be be running and be fully ready. See section [Kube DNS](#kube-dns).
 * Either `ntp` or `systemd-timesyncd` must be installed and active.
 * The kubernetes cluster must have a storage class SCF can refer to.
   See section [Storage Classes](#storage-classes).
+* Docker must be configured to allow privileged containers.
 * Privileged container must be enabled in `kube-apiserver`. See https://kubernetes.io/docs/admin/kube-apiserver
 * Privileged must be enabled in `kubelet`.
 * The `TasksMax` property of the `containerd` service definition must be set to infinity.
 * Helm's Tiller has to be installed and active.
 
-|Category|Explanation|
-|---|---|
-|api| Requirements on the hosts for the kube master nodes (running `apiserver`) |
-|kube| Requirements of the cluster itself, via `kubectl` |
-|node| Requirements on the hosts for the kube worker nodes (running `kubelet`) |
-
 An easy way of setting up a small single-machine kubernetes cluster with all the necessary properties is to use the Vagrant definition in the SCF repository. The details of this approach are explained in https://github.com/SUSE/scf/blob/develop/README.md#deploying-scf-on-vagrant
 
-## Verifying the Kube
+## Verifying Kubernetes
 
-For ease of verification of these requirements a script ([kube-ready-state-check.sh](https://github.com/SUSE/scf/blob/develop/bin/dev/kube-ready-state-check.sh)) is made available which contains the necessary checks.
+For ease of verification of the above requirements a script ([kube-ready-state-check.sh](https://github.com/SUSE/scf/blob/develop/bin/dev/kube-ready-state-check.sh)) is made available which contains the necessary checks.
 
 To get help invoke this script via
 ```
@@ -50,10 +57,16 @@ the script will run the tests applicable to the named category.
 Positive results are prefixed with `Verified: `,
 whereas failed requirements are prefixed with `Configuration problem detected:`.
 
+|Category|Explanation|
+|---|---|
+|api| Requirements on the hosts for the kube master nodes (running `apiserver`) |
+|kube| Requirements of the cluster itself, via `kubectl` |
+|node| Requirements on the hosts for the kube worker nodes (running `kubelet`) |
+
 ## Kube DNS
 
-As mentioned before, the cluster has to have an active `kube-dns`.
-For CaaSP install and activate it with
+The cluster must have an active `kube-dns`.
+If you are running CaaSP you can simply use the following command to install it:
 ```
 kubectl apply \
   -f https://raw.githubusercontent.com/SUSE/caasp-services/b0cf20ca424c41fa8eaef6d84bc5b5147e6f8b70/contrib/addons/kubedns/dns.yaml
@@ -61,22 +74,23 @@ kubectl apply \
 
 ## Storage Classes
 
-As mentioned before, the kubernetes cluster must have a storage class SCF can refer to so that its database components have a place for their persistent data.
+The kubernetes cluster must have a storage class SCF can refer to so that its database components have a place for their persistent data.
 
-This class may have any name, with the vagrant setup using `persistent`.
-Important information on storage classes and how to create and configure them can be found at
+This class may have any name, in the case of vagrant it uses `persistent`.
+
+Important information on storage classes and how to create and configure them can be found here:
 
 * [Dynamic Provisioning and Storage Classes in Kubernetes](http://blog.kubernetes.io/2017/03/dynamic-provisioning-and-storage-classes-kubernetes.html)
 * [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
 
-Note, while the distribution comes with an example storage-class `persistent` of type `hostpath`, for use with the vagrant box, this is a toy option and should not be used with anything but the vagrant box. It is actually quite likely that whatever kube setup is used will not even support the type `hostpath` for storage classes, automatically preventing its use.
+**Note:** while the distribution comes with an example storage-class `persistent` of type `hostpath`, for use with the vagrant box, this is a toy option and should not be used with anything but the vagrant box. It is actually quite likely that whatever kube setup is used will not even support the type `hostpath` for storage classes, automatically preventing its use.
 
-To enable hostpath support for testing, the `kube-controller-manager` can be run with the `--enable-hostpath-provisioner` command line option.
+To enable hostpath support for testing, the `kube-controller-manager` must be run with the `--enable-hostpath-provisioner` command line option.
 
 ## SUSE Web UI
 
 See https://github.com/SUSE/stratos-ui/releases
-for distributions of the console. They are based on Helm charts.
+for distributions of the web UI for cloud Foundry. They are based on Helm charts.
 
 ## Helm installation
 
@@ -85,109 +99,140 @@ To install Helm see
 
 * https://docs.helm.sh/using_helm/#quickstart
 
-## Installation and deployment via helm, including the generation of certs
+## SCF Installation
 
-Consider the following an annotated session demonstrating how to deploy SCF/UAA on kubernetes. In other words, explanations interspersed with example commands and vice versa.
+### Downloading the archive
 
-To install SCF
-* Get the distribution archive from https://github.com/SUSE/scf/releases. Create a directory and extract the archive into it.
-  ```
-  mkdir deploy
-  cd    deploy
-  unzip ../scf-X.Y.Z.linux-amd64.zip # for example
-  ```
-  The following relative path references will refer to files within this directory
+Get the distribution archive from https://github.com/SUSE/scf/releases. Create a directory and extract the archive into it.
 
-* Unpack this archive in a directory your choice.
+```bash
+wget  https://github.com/SUSE/scf/releases/download/scf-X.Y.Z.linux-amd64.zip  # example url
+mkdir deploy
+unzip scf-X.Y.Z.linux-amd64.zip -d deploy                                      # example zipfile
+cd    deploy
+```
 
-  We now have the helm charts for SCF and UAA in a subdirectory `helm`.
-  Additional configuration files are found under `kube`.
-  The `scripts` directory contains helpers for cert generation.
+```bash
+> ls
+cert-generator.sh*
+helm/
+kube/
+kube-ready-state-check.sh*
+scripts/
+```
 
-* __Choose__ the name of the kube storage class to use, and create the class.
-   See section [Storage Classes](#storage-classes) for important notes.
+We now have the helm charts for SCF and UAA in a subdirectory `helm`.
+Additional configuration files are found under `kube`.
+The `scripts` directory contains helpers for cert generation.
 
-   Note, while the class created here comes with the distribution it should only be used
-   with the vagrant setup. It is of type `hostpath`, a toy option which is usually not
-   supported by a kube setup.
+### Choosing a Storage Class
 
-   We make use of it only because the example done here is based on the vagrant setup. Note that
-   the storageclass `apiVersion` used in the manifest should either be `storage.k8s.io/v1beta1` (for
-   kubernetes 1.5.x) or `storage.k8s.io/v1` (for kubernetes 1.6.x)
+Choose the name of the kube storage class to use, and create the class if it doesn't exist.
+See section [Storage Classes](#storage-classes) for important notes. To see if you have a
+storage class you can use for scf run the command: `kubectl get storageclasses`.
 
-   Use kubectl to check your kubernetes server version:
-   ```
-   kubectl version --short | grep "Server Version"
-   ```
+**Note:** The class created below is of type `hostpath` which is only meant for toy
+examples and is not to be used in production deployments (it's use is disabled in Kubernetes by default).
 
-   For kubernetes 1.5.x:
-   ```
-   echo '{"kind":"StorageClass","apiVersion":"storage.k8s.io/v1beta1","metadata":{"name":"hostpath"},"provisioner":"kubernetes.io/host-path"}' | kubectl create -f -
-   ```
+Here we use the `hostpath` storage class for simplicity of setup. Note that
+the storageclass `apiVersion` used in the manifest should either be `storage.k8s.io/v1beta1` (for
+kubernetes 1.5.x) or `storage.k8s.io/v1` (for kubernetes 1.6.x)
 
-   For kubernetes 1.6.x:
-   ```
-   echo '{"kind":"StorageClass","apiVersion":"storage.k8s.io/v1","metadata":{"name":"hostpath"},"provisioner":"kubernetes.io/host-path"}' | kubectl create -f -
-   ```
+Use kubectl to check your kubernetes server version:
 
-* Create custom certs for the deployment by invoking the certification generator:
-   ```
-   mkdir certs
-   ./cert-generator.sh -d cf-dev.io -n scf -o certs
-   ```
-  Note: Choosing a different output directory (`certs`) here will require matching changes to the commands deploying the helm charts, below.
+```
+kubectl version --short | grep "Server Version"
+```
 
-* We now have the certificates required by the various components to talk to each other (SCF internals, UAA internals, SCF to UAA).
+For kubernetes 1.5.x:
 
-* Generate a values.yaml file with the required settings:
-   ```
-   cat > scf-config-values.yaml <<END
-   env:
-     # Password for the cluster
-     CLUSTER_ADMIN_PASSWORD: changeme
+```
+echo '{"kind":"StorageClass","apiVersion":"storage.k8s.io/v1beta1","metadata":{"name":"hostpath"},"provisioner":"kubernetes.io/host-path"}' | kubectl create -f -
+```
 
-     # Domain for SCF. DNS for *.DOMAIN must point to the kube node's
-     # external ip. This must match the value passed to the
-     # cert-generator.sh script.
-     DOMAIN: cf-dev.io
+For kubernetes 1.6.x:
 
-     # Password for SCF to authenticate with UAA
-     UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
+```
+echo '{"kind":"StorageClass","apiVersion":"storage.k8s.io/v1","metadata":{"name":"hostpath"},"provisioner":"kubernetes.io/host-path"}' | kubectl create -f -
+```
 
-     # UAA host/port that SCF will talk to. The example values here are
-     # for the UAA deployment included with the SCF distribution.
-     UAA_HOST: uaa.cf-dev.io
-     UAA_PORT: 2793
-   kube:
-     # The IP address assigned to the kube node. The example value here
-     # is what the vagrant setup assigns
-     external_ip: 192.168.77.77
-   END
-   ```
+### Create custom certificates
 
-* Use Helm to deploy UAA. Remember that the [previous section](#helm-installation) gave a reference to the Helm documentation explaining how to install Helm itself. Remember also that in the Vagrant-based setup `helm` is already installed and ready.
-   ```
-   helm install helm/uaa \
-     --set kube.storage_class.persistent=hostpath \
-     --namespace uaa \
-     --values certs/uaa-cert-values.yaml \
-     --values scf-config-values.yaml
-   ```
+```
+# From inside our deploy directory
+mkdir certs
+
+# Replace cf-dev.io with your DOMAIN
+./cert-generator.sh -d cf-dev.io -n scf -o certs
+```
+
+**Note:** Choosing a different output directory (`certs`) here will require matching changes to the commands deploying the helm charts, below.
+
+We now have the certificates required by the various components to talk to each other (SCF internals, UAA internals, as well as SCF to UAA).
+
+### Configuring the deployment
+
+Next create a values.yaml file (the rest of the docs assume filename: `scf-config-values.yaml`) with the settings required for the install. Copy the below as a template for this file and modify
+the values to suit your installation.
+
+```yaml
+env:
+    # Password for the cluster
+    CLUSTER_ADMIN_PASSWORD: changeme
+
+    # Domain for SCF. DNS for *.DOMAIN must point to the a kube node's (not master)
+    # external ip. This must match the value passed to the
+    # cert-generator.sh script.
+    DOMAIN: cf-dev.io
+
+    # Password for SCF to authenticate with UAA
+    UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
+
+    # UAA host/port that SCF will talk to. If you have a custom UAA
+    # provide its host and port here. If you are using the UAA that comes
+    # with the SCF distribution, simply use the two values below and
+    # substitute the cf-dev.io for your DOMAIN used above.
+    UAA_HOST: uaa.cf-dev.io
+    UAA_PORT: 2793
+kube:
+    # The IP address assigned to the kube node pointed to by the domain. The example value here
+    # is what the vagrant setup assigns, you will likely need to change it.
+    external_ip: 192.168.77.77
+```
+
+### Deploy Using Helm
+
+The [previous section](#helm-installation) gave a reference to the Helm documentation explaining how to install Helm itself. Remember also that in the Vagrant-based setup `helm` is already installed and ready.
+
+* Deploy UAA
+
+    ```
+    helm install helm/uaa \
+        --namespace uaa \
+        --set kube.storage_class.persistent=hostpath \
+        --values certs/uaa-cert-values.yaml \
+        --values scf-config-values.yaml
+    ```
 
 * With UAA deployed, use Helm to deploy SCF.
-   ```
-   helm install helm/cf \
-     --set kube.storage_class.persistent=hostpath \
-     --namespace scf \
-     --values certs/scf-cert-values.yaml \
-     --values scf-config-values.yaml
-   ```
+
+    ```
+    helm install helm/cf \
+        --namespace scf \
+        --set kube.storage_class.persistent=hostpath \
+        --values certs/scf-cert-values.yaml \
+        --values scf-config-values.yaml
+    ```
 
 * Wait for everything to be ready:
-   ```
-   watch -c 'kubectl get pods --all-namespaces'
-   ```
-  Stop watching when all pods show state `Running` and Ready is `n/n` (instead of `k/n`, `k < n`).
+
+    ```
+    watch -c 'kubectl get pods --all-namespaces'
+    ```
+
+    Stop watching when all pods show state `Running` and Ready is `n/n` (instead of `k/n`, `k < n`).
+
+### Testing the Deployment
 
 * Basic operation of the deployed SCF can be verified by running the CF smoke tests.
 
@@ -221,13 +266,14 @@ To install SCF
    kubectl logs --follow --namespace=scf acceptance-tests
    ```
 
-* Pulling everything together we have
+### Abridged version of the above
+
    ```
    wget URL-TO-SCF-ZIP-DISTRIBUTION
 
    mkdir deploy
+   unzip scf-X.Y.Z.linux-amd64.zip -d deploy # example zip file name
    cd    deploy
-   unzip ../scf-X.Y.Z.linux-amd64.zip # example
 
    # NOTE: For kubernetes 1.5, apiVersion should be set to
    #       storage.k8s.io/v1beta1
@@ -289,52 +335,55 @@ To install SCF
     kubectl logs --follow --namespace=scf acceptance-tests
    ```
 
-* There are some slight changes when running SCF on CaaSP. Main difference in the configuration are domain, ip address, and storageclass. Related to that, there are additional commands to generate and feed CEPH secrets into the kube, for use by the storageclass:
-   ```
-   cat > scf-config-values.yaml <<END
-   env:
-     # Password for the cluster
-     CLUSTER_ADMIN_PASSWORD: changeme
+### Notes on CaaSP
 
-     # Domain for SCF. DNS for *.DOMAIN must point to the kube node's
-     # external ip. This must match the value passed to the
-     # cert-generator.sh script.
-     DOMAIN: 10.0.0.154.nip.io
+There are some slight changes when running SCF on CaaSP. Main difference in the configuration are domain, ip address, and storageclass. Related to that, there are additional commands to generate and feed CEPH secrets into the kube, for use by the storageclass:
 
-     # Password for SCF to authenticate with UAA
-     UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
+```
+cat > scf-config-values.yaml <<END
+env:
+    # Password for the cluster
+    CLUSTER_ADMIN_PASSWORD: changeme
 
-     # UAA host/port that SCF will talk to. The example values here are
-     # for the UAA deployment included with the SCF distribution.
-     UAA_HOST: uaa.10.0.0.154.nip.io
-     UAA_PORT: 2793
-   kube:
-     # The IP address assigned to the kube node. The example value here
-     # is what the vagrant setup assigns
-     external_ip: 10.0.0.154
-   END
+    # Domain for SCF. DNS for *.DOMAIN must point to the kube node's
+    # external ip. This must match the value passed to the
+    # cert-generator.sh script.
+    DOMAIN: 10.0.0.154.nip.io
 
-   mkdir certs
-   ./cert-generator.sh -d 10.0.0.154.nip.io -n scf -o certs
+    # Password for SCF to authenticate with UAA
+    UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
 
-   kubectl create namespace uaa
-   kubectl get secret ceph-secret -o json --namespace default | jq ".metadata.namespace = \"uaa\"" | kubectl create -f -
+    # UAA host/port that SCF will talk to. The example values here are
+    # for the UAA deployment included with the SCF distribution.
+    UAA_HOST: uaa.10.0.0.154.nip.io
+    UAA_PORT: 2793
+kube:
+    # The IP address assigned to the kube node. The example value here
+    # is what the vagrant setup assigns
+    external_ip: 10.0.0.154
+END
 
-   helm install helm/uaa \
-     --set kube.storage_class.persistent=fast \
-     --namespace uaa \
-     --values certs/uaa-cert-values.yaml \
-     --values scf-config-values.yaml
+mkdir certs
+./cert-generator.sh -d 10.0.0.154.nip.io -n scf -o certs
 
-   kubectl create namespace scf
-   kubectl get secret ceph-secret -o json --namespace default | jq ".metadata.namespace = \"scf\"" | kubectl create -f -
+kubectl create namespace uaa
+kubectl get secret ceph-secret -o json --namespace default | jq ".metadata.namespace = \"uaa\"" | kubectl create -f -
 
-   helm install helm/cf \
-     --set kube.storage_class.persistent=fast \
-     --namespace scf \
-     --values certs/scf-cert-values.yaml \
-     --values scf-config-values.yaml
-   ```
+helm install helm/uaa \
+    --set kube.storage_class.persistent=fast \
+    --namespace uaa \
+    --values certs/uaa-cert-values.yaml \
+    --values scf-config-values.yaml
+
+kubectl create namespace scf
+kubectl get secret ceph-secret -o json --namespace default | jq ".metadata.namespace = \"scf\"" | kubectl create -f -
+
+helm install helm/cf \
+    --set kube.storage_class.persistent=fast \
+    --namespace scf \
+    --values certs/scf-cert-values.yaml \
+    --values scf-config-values.yaml
+```
 
 ## Removal and Cleanup via helm
 
