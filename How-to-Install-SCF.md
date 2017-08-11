@@ -92,6 +92,15 @@ To enable hostpath support for testing, the `kube-controller-manager` must be ru
 See https://github.com/SUSE/stratos-ui/releases
 for distributions of the web UI for cloud Foundry. They are based on Helm charts.
 
+For installing the SUSE Web UI into the distribution using the included UAA please
+use the following values for the boxes:
+
+* UAA URL: This is composed of `https://scf-namespace.uaa.kube-node-ip.nip.io:2793` (ie. `https://scf.uaa.10.10.10.10.nip.io:2793`)
+* Client ID: `cf`
+* Client Secret: EMPTY (do not fill in this box)
+* Admin Username: User provided value
+* Admin Password: User provided value
+
 ## Helm installation
 
 SCF uses Helm charts to deploy on kubernetes clusters.
