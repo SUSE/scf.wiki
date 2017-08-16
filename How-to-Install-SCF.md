@@ -14,8 +14,8 @@
     - [Create custom certificates](#create-custom-certificates)
     - [Configuring the deployment](#configuring-the-deployment)
     - [Deploy Using Helm](#deploy-using-helm)
+    - [Installing the UI](#installing-the-ui)
     - [Testing the Deployment](#testing-the-deployment)
-    - [Abridged version of the above](#abridged-version-of-the-above)
     - [Notes on CaaSP](#notes-on-caasp)
 - [Removal and Cleanup via helm](#removal-and-cleanup-via-helm)
 - [CF documentation](#cf-documentation)
@@ -90,16 +90,8 @@ To enable hostpath support for testing, the `kube-controller-manager` must be ru
 ## SUSE Web UI
 
 See https://github.com/SUSE/stratos-ui/releases
-for distributions of the web UI for cloud Foundry. They are based on Helm charts.
-
-For installing the SUSE Web UI into the distribution using the included UAA please
-use the following values for the boxes:
-
-* UAA URL: This is composed of `https://scf-namespace.uaa.kube-node-ip.nip.io:2793` (ie. `https://scf.uaa.10.10.10.10.nip.io:2793`)
-* Client ID: `cf`
-* Client Secret: EMPTY (do not fill in this box)
-* Admin Username: User provided value
-* Admin Password: User provided value
+for distributions of the web UI for cloud Foundry. They are also based on Helm charts.
+Please follow the steps below to see when to install it.
 
 ## Helm installation
 
@@ -241,6 +233,21 @@ The [previous section](#helm-installation) gave a reference to the Helm document
 
     Stop watching when all pods show state `Running` and Ready is `n/n` (instead of `k/n`, `k < n`).
 
+### Installing the UI
+
+See https://github.com/SUSE/stratos-ui/releases for downloadable helm charts
+
+See https://github.com/SUSE/stratos-ui/tree/master/deploy/kubernetes for installation instructions
+
+When setting up the UI for the first time to work with the deployed SCF please use the
+following values for each box:
+
+* UAA URL: This is composed of `https://NAMESPACE.uaa.DOMAIN:2793` (ie. `https://scf.uaa.10.10.10.10.nip.io:2793`)
+* Client ID: `cf`
+* Client Secret: EMPTY (do not fill in this box)
+* Admin Username: User provided value
+* Admin Password: User provided value
+
 ### Testing the Deployment
 
 * Basic operation of the deployed SCF can be verified by running the CF smoke tests.
@@ -273,75 +280,6 @@ The [previous section](#helm-installation) gave a reference to the Helm document
 
    # Wait for completion
    kubectl logs --follow --namespace=scf acceptance-tests
-   ```
-
-### Abridged version of the above
-
-   ```
-   wget URL-TO-SCF-ZIP-DISTRIBUTION
-
-   mkdir deploy
-   unzip scf-X.Y.Z.linux-amd64.zip -d deploy # example zip file name
-   cd    deploy
-
-   # NOTE: For kubernetes 1.5, apiVersion should be set to
-   #       storage.k8s.io/v1beta1
-   echo '{"kind":"StorageClass","apiVersion":"storage.k8s.io/v1","metadata":{"name":"hostpath"},"provisioner":"kubernetes.io/host-path"}' | kubectl create -f -
-
-   mkdir certs
-   ./cert-generator.sh -d cf-dev.io -n scf -o certs
-
-   cat > scf-config-values.yaml <<END
-   env:
-     # Password for the cluster
-     CLUSTER_ADMIN_PASSWORD: changeme
-
-     # Domain for SCF. DNS for *.DOMAIN must point to the kube node's
-     # external ip. This must match the value passed to the
-     # cert-generator.sh script.
-     DOMAIN: cf-dev.io
-
-     # Password for SCF to authenticate with UAA
-     UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
-
-     # UAA host/port that SCF will talk to. The example values here are
-     # for the UAA deployment included with the SCF distribution.
-     UAA_HOST: uaa.cf-dev.io
-     UAA_PORT: 2793
-   kube:
-     # The IP address assigned to the kube node. The example value here
-     # is what the vagrant setup assigns
-     external_ip: 192.168.77.77
-   END
-
-   helm install helm/uaa \
-     --set kube.storage_class.persistent=hostpath \
-     --namespace uaa \
-     --values certs/uaa-cert-values.yaml \
-     --values scf-config-values.yaml
-
-   helm install helm/cf \
-     --set kube.storage_class.persistent=hostpath \
-     --namespace scf \
-     --values certs/scf-cert-values.yaml \
-     --values scf-config-values.yaml
-
-    # Wait for readiness
-    watch -c 'kubectl get pods --all-namespaces'
-
-    kubectl create \
-      --namespace=scf \
-      --filename="kube/cf/bosh-task/smoke-tests.yml"
-
-    # Wait for completion
-    kubectl logs --follow --namespace=scf smoke-tests
-
-    kubectl create \
-      --namespace=scf \
-      --filename="kube/cf/bosh-task/acceptance-tests.yml"
-
-    # Wait for completion
-    kubectl logs --follow --namespace=scf acceptance-tests
    ```
 
 ### Notes on CaaSP
