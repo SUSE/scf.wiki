@@ -6,7 +6,7 @@ mkdir results
 docker run -t -i --rm -v $(pwd)/results:/output splatform/rootfs-opensuse42 /bin/bash
 ```
 
-=== libffi ===
+### libffi
 
 ```
 mkdir -p /build && \
@@ -21,7 +21,7 @@ tar -C /app/.cloudfoundry/vendor -czvf libffi-3.2.1-linux-x64.tgz $(ls /app/.clo
 mv libffi-3.2.1-linux-x64.tgz /output/libffi-3.2.1-linux-x64-$(md5sum libffi-3.2.1-linux-x64.tgz | cut -c-8).tgz
 ```
 
-=== libmemcached ===
+### libmemcached
 
 ```
 mkdir -p /build && \
