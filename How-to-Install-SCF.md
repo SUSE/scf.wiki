@@ -15,6 +15,7 @@
     - [Configuring the deployment](#configuring-the-deployment)
     - [Deploy Using Helm](#deploy-using-helm)
     - [Installing the UI](#installing-the-ui)
+    - [Using the Universal Service Broker](#using-the-universal-service-broker)
     - [Testing the Deployment](#testing-the-deployment)
     - [Notes on CaaSP](#notes-on-caasp)
 - [Removal and Cleanup via helm](#removal-and-cleanup-via-helm)
@@ -247,6 +248,44 @@ following values for each box:
 * Client Secret: EMPTY (do not fill in this box)
 * Admin Username: User provided value
 * Admin Password: User provided value
+
+### Using the Universal Service Broker
+
+
+```
+# Push the mysql sidecar
+cf push msc -o splatform/cf-usb-sidecar-dev-mysql --no-start
+
+# Use a secret key that will be used by the USB to talk to your sidecar
+cf set-env msc SIDECAR_API_KEY secret-key
+
+# Set the connection parameters for the mysql sidecar
+# This example will connect to the MariaDB instance hosting the CCDB
+cf set-env msc SERVICE_MYSQL_HOST mysql-proxy.cf.svc.cluster.local
+cf set-env msc SERVICE_MYSQL_PORT 3306
+cf set-env msc SERVICE_MYSQL_USER cf-mysql-broker
+cf set-env msc SERVICE_MYSQL_PASS `k exec cf:broker -- env | grep CF_MYSQL_BROKER_DB_PASSWORD | awk -F'=' '{print $2}'`
+
+# Start the sidecar
+cf start msc
+
+# Install cf-usb-plugin from https://github.com/SUSE/cf-usb-plugin/releases
+# download the zip archive you need, unpack it, then
+cf install-plugin ./cf-plugin-usb
+
+# Check USB is OK
+cf usb info
+
+# Create a driver endpoint to the mysql sidecar
+# Note that the -c ":" is required as a workaround to a known issue
+cf usb create-driver-endpoint my-service https://msc.cf-dev.io secret-key -c ":"
+
+# Check the service is available in the marketplace and use it
+cf marketplace
+cf create-service my-service default mydb
+cf services
+```
+
 
 ### Testing the Deployment
 
