@@ -286,6 +286,67 @@ cf create-service my-service default mydb
 cf services
 ```
 
+### High Availability
+
+To deploy an HA version of SCF, amend the `values.yaml` file you're using with `helm install` with the following:
+
+```yaml
+sizing:
+  consul:
+    count: 3
+  nats:
+    count: 3
+  mysql:
+    count: 3
+  diego_database:
+    count: 3
+  router:
+    count: 3
+  api:
+    count: 3
+  api_worker:
+    count: 3
+  etcd:
+    count: 3
+  diego_brain:
+    count: 3
+  diego_cc_bridge:
+    count: 3
+  diego_route_emitter:
+    count: 3
+  diego_cell:
+    count: 3
+  diego_access:
+    count: 3
+  loggregator:
+    count: 3
+  doppler:
+    count: 3
+  routing_api:
+    count: 3
+  cf_usb:
+    count: 3
+  clock_global:
+    count: 3
+```
+
+#### Known Issues
+
+- upgrading from a basic deployment to an HA one is not currently possible,
+  because secrets get rotated even though `reuse-values` is specified when doing
+  `helm upgrade`
+- roles that cannot be scaled:
+  - `mysql-proxy` (needs a proper active/passive configuration)
+  - `tcp-router` (no strategy for exposing ports correctly)
+  - `blobstore` (needs shared volume support and an active/passive configuration)
+- some roles follow an active/passive scaling model, meaning all pods
+  except one (the active) will be shown as NOT READY by kubernetes; this is
+  appropriate and expected behavior:
+- the resources required to run an HA deployment are considerably higher; for
+  example, running HA in the vagrant box requires at least 24GB memory, 8 VCPUs
+  and fast storage
+- when moving from a basic deployment to an HA one, the platform will be
+  unavailable while the upgrade is happening
 
 ### Testing the Deployment
 
