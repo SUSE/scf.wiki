@@ -297,39 +297,39 @@ sizing:
   consul:
     count: 3
   nats:
-    count: 3
+    count: 2
   mysql:
     count: 3
   diego_database:
-    count: 3
+    count: 2
   router:
-    count: 3
+    count: 2
   api:
-    count: 3
+    count: 2
   api_worker:
-    count: 3
+    count: 2
   etcd:
     count: 3
   diego_brain:
-    count: 3
+    count: 2
   diego_cc_bridge:
-    count: 3
+    count: 2
   diego_route_emitter:
-    count: 3
+    count: 2
   diego_cell:
-    count: 3
+    count: 2
   diego_access:
-    count: 3
+    count: 2
   loggregator:
-    count: 3
+    count: 2
   doppler:
-    count: 3
+    count: 2
   routing_api:
-    count: 3
+    count: 2
   cf_usb:
-    count: 3
+    count: 2
   clock_global:
-    count: 3
+    count: 2
 ```
 
 #### Known Issues
