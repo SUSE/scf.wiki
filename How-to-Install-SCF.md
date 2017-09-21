@@ -16,6 +16,8 @@
     - [Deploy Using Helm](#deploy-using-helm)
     - [Installing the UI](#installing-the-ui)
     - [Using the Universal Service Broker](#using-the-universal-service-broker)
+    - [High Availability](#high-availability)
+        - [Known Issues](#known-issues)
     - [Testing the Deployment](#testing-the-deployment)
     - [Notes on CaaSP](#notes-on-caasp)
 - [Removal and Cleanup via helm](#removal-and-cleanup-via-helm)
