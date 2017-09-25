@@ -331,6 +331,12 @@ sizing:
   clock_global:
     count: 2
 ```
+The below role's HA pods will enter in `passive state` and won't show a ready state:
+* diego-brain
+* diego-database
+* routing-api
+
+You can confirm this by looking at the logs inside the container. The logs will state `auctioneer.consul-lock.acquiring-lock`.
 
 #### Known Issues
 
