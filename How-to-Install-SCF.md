@@ -335,6 +335,7 @@ The below role's HA pods will enter in `passive state` and won't show a ready st
 * diego-brain
 * diego-database
 * routing-api
+* mysql
 
 You can confirm this by looking at the logs inside the container. The logs will state `.consul-lock.acquiring-lock`.
 
@@ -378,13 +379,13 @@ You can confirm this by looking at the logs inside the container. The logs will 
   > CAUTION: tests are only meant for acceptance environments, and while they attempt to clean up after themselves, no guarantees are made that they won't change the state of the system in an undesirable way.
   > -- https://github.com/cloudfoundry/cf-acceptance-tests/
 
-  To invoke the tests, you must first modify the `kube/cf/bosh-task/acceptance-tests.yml`'s `DOMAIN` parameter to match your config.
+  To invoke the tests, you must first modify the `kube/cf/bosh-task/acceptance-tests.yaml`'s `DOMAIN` parameter to match your config.
 
   Then run the command
    ```
    kubectl create \
       --namespace=scf \
-      --filename="kube/cf/bosh-task/acceptance-tests.yml"
+      --filename="kube/cf/bosh-task/acceptance-tests.yaml"
 
    # Wait for completion
    kubectl logs --follow --namespace=scf acceptance-tests
