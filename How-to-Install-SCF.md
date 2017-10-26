@@ -202,6 +202,9 @@ kube:
     # The IP address assigned to the kube node pointed to by the domain. The example value here
     # is what the vagrant setup assigns, you will likely need to change it.
     external_ip: 192.168.77.77
+    storage_class:
+        # Make sure to change the value in here to whatever storage class you use
+        persistent: hostpath
 ```
 
 ### Deploy Using Helm
@@ -213,7 +216,6 @@ The [previous section](#helm-installation) gave a reference to the Helm document
     ```
     helm install helm/uaa \
         --namespace uaa \
-        --set kube.storage_class.persistent=hostpath \
         --values certs/uaa-cert-values.yaml \
         --values scf-config-values.yaml
     ```
@@ -223,7 +225,6 @@ The [previous section](#helm-installation) gave a reference to the Helm document
     ```
     helm install helm/cf \
         --namespace scf \
-        --set kube.storage_class.persistent=hostpath \
         --values certs/scf-cert-values.yaml \
         --values scf-config-values.yaml
     ```
@@ -417,6 +418,8 @@ kube:
     # The IP address assigned to the kube node. The example value here
     # is what the vagrant setup assigns
     external_ip: 10.0.0.154
+    storage_class:
+        persistent: fast
 END
 
 mkdir certs
@@ -426,7 +429,6 @@ kubectl create namespace uaa
 kubectl get secret ceph-secret -o json --namespace default | jq ".metadata.namespace = \"uaa\"" | kubectl create -f -
 
 helm install helm/uaa \
-    --set kube.storage_class.persistent=fast \
     --namespace uaa \
     --values certs/uaa-cert-values.yaml \
     --values scf-config-values.yaml
@@ -435,7 +437,6 @@ kubectl create namespace scf
 kubectl get secret ceph-secret -o json --namespace default | jq ".metadata.namespace = \"scf\"" | kubectl create -f -
 
 helm install helm/cf \
-    --set kube.storage_class.persistent=fast \
     --namespace scf \
     --values certs/scf-cert-values.yaml \
     --values scf-config-values.yaml
