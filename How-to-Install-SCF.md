@@ -93,7 +93,7 @@ To enable hostpath support for testing, the `kube-controller-manager` must be ru
 ## Cloud Foundry Console UI (Stratos UI)
 
 See https://github.com/SUSE/stratos-ui/releases
-for distributions of the Stratos UI - the Cloud Foundry Console UI. It it also deployed using Helm. Please follow the steps below to see when to install it.
+for distributions of Stratos UI - the Cloud Foundry Console UI. It it also deployed using Helm. Please follow the steps below to see when to install it.
 
 ## Helm installation
 
