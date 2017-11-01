@@ -14,7 +14,7 @@
     - [Create custom certificates](#create-custom-certificates)
     - [Configuring the deployment](#configuring-the-deployment)
     - [Deploy Using Helm](#deploy-using-helm)
-    - [Installing the UI](#installing-the-ui)
+    - [Installing the Cloud Foundry UI (Stratos UI)](#installing-the-cloud-foundry-ui-stratos-ui)
     - [Using the Universal Service Broker](#using-the-universal-service-broker)
     - [High Availability](#high-availability)
         - [Known Issues](#known-issues)
@@ -236,20 +236,45 @@ The [previous section](#helm-installation) gave a reference to the Helm document
 
     Stop watching when all pods show state `Running` and Ready is `n/n` (instead of `k/n`, `k < n`).
 
-### Installing the UI
+### Installing the Cloud Foundry UI (Stratos UI)
 
-See https://github.com/SUSE/stratos-ui/releases for downloadable helm charts
+Stratos UI is also deployed using Helm. Download the appropriate Helm chart release from the Stratos UI GitHub releases page - https://github.com/SUSE/stratos-ui/releases.
 
-See https://github.com/SUSE/stratos-ui/tree/master/deploy/kubernetes for installation instructions
+Unpack the downloaded Helm Chart archive into the `helm` sub-folder of your `deploy` folder. For example, from the `deploy` folder you created above:
 
-When setting up the UI for the first time to work with the deployed SCF please use the
-following values for each box:
+```
+wget  https://github.com/SUSE/stratos-ui/releases/download/X.Y.Z/console-helm-chart-X.Y.Z.tgz
+mkdir -p helm
+tar -xvf console-helm-chart-X.Y.Z.tgz -C helm
+```
 
-* UAA URL: This is composed of `https://NAMESPACE.uaa.DOMAIN:2793` (ie. `https://scf.uaa.10.10.10.10.nip.io:2793`)
-* Client ID: `cf`
-* Client Secret: EMPTY (do not fill in this box)
-* Admin Username: User provided value
-* Admin Password: User provided value
+Deploy Stratos UI:
+
+```
+helm install helm/console \
+    --namespace stratos \
+    --values scf-config-values.yaml
+```
+
+This will install Stratos UI using the configuration that you created in the `scf-config-values.yaml` previously.
+
+The UI should be available via HTTPS on port 8443 of the domain that you configured. For example, if your domain was `cf-dev.io`, you should be able to access the UI in a browser at:
+
+```
+https://cf-dev.io:8443
+```
+
+You should be able to login with your Cloud Foundry credentials. If you see an upgrade message, please wait up to a minute for the installation to complete.
+
+If you do not wish to use the SCF configuration values, then more information is available on deploying the UI in Kubernetes here - https://github.com/SUSE/stratos-ui/tree/master/deploy/kubernetes.
+
+> Note: If you deploy without the SCF configuration you will need to use the Setup UI to provider UAA configuration. Typical values are:
+>
+> * UAA URL: This is composed of `https://NAMESPACE.uaa.DOMAIN:2793` (ie. `https://scf.uaa.10.10.10.10.nip.io:2793`)
+> * Client ID: `cf`
+> * Client Secret: EMPTY (do not fill in this box)
+> * Admin Username: User provided value
+> * Admin Password: User provided value
 
 ### Using the Universal Service Broker
 
