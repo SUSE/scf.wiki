@@ -238,20 +238,18 @@ The [previous section](#helm-installation) gave a reference to the Helm document
 
 ### Installing the Cloud Foundry UI (Stratos UI)
 
-Stratos UI is also deployed using Helm. Download the appropriate Helm chart release from the Stratos UI GitHub releases page - https://github.com/SUSE/stratos-ui/releases.
+Stratos UI is also deployed using Helm.
 
-Unpack the downloaded Helm Chart archive into the `helm` sub-folder of your `deploy` folder. For example, from the `deploy` folder you created above:
-
-```
-wget  https://github.com/SUSE/stratos-ui/releases/download/X.Y.Z/console-helm-chart-X.Y.Z.tgz
-mkdir -p helm
-tar -xvf console-helm-chart-X.Y.Z.tgz -C helm
-```
-
-Deploy Stratos UI:
+Add the Stratos UI Helm Repository with the command:
 
 ```
-helm install helm/console \
+helm repo add stratos-ui https://suse.github.io/stratos-ui
+```
+
+Deploy Stratos UI with:
+
+```
+helm install stratos-ui/console \
     --namespace stratos \
     --values scf-config-values.yaml
 ```
