@@ -6,7 +6,7 @@
 - [Verifying Kubernetes](#verifying-kubernetes)
 - [Kube DNS](#kube-dns)
 - [Storage Classes](#storage-classes)
-- [SUSE Web UI](#suse-web-ui)
+- [Cloud Foundry Console UI (Stratos UI)](#cloud-foundry-console-ui-stratos-ui)
 - [Helm installation](#helm-installation)
 - [SCF Installation](#scf-installation)
     - [Downloading the archive](#downloading-the-archive)
