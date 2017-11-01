@@ -260,9 +260,7 @@ This will install Stratos UI using the configuration that you created in the `sc
 
 The UI should be available via HTTPS on port 8443 of the domain that you configured. For example, if your domain was `cf-dev.io`, you should be able to access the UI in a browser at:
 
-```
 https://cf-dev.io:8443
-```
 
 You should be able to login with your Cloud Foundry credentials. If you see an upgrade message, please wait up to a minute for the installation to complete.
 
