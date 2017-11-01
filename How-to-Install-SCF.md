@@ -246,7 +246,7 @@ Add the Stratos UI Helm Repository with the command:
 helm repo add stratos-ui https://suse.github.io/stratos-ui
 ```
 
-Deploy Stratos UI with (do this from the folder where you created the `scf-config-values.yaml` configuration file):
+Deploy Stratos UI: (do this from the folder where you created the `scf-config-values.yaml` configuration file)
 
 ```
 helm install stratos-ui/console \
