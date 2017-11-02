@@ -446,7 +446,9 @@ mkdir certs
 ./cert-generator.sh -d 10.0.0.154.nip.io -n scf -o certs
 
 kubectl create namespace uaa
-kubectl get secret ceph-secret -o json --namespace default | jq ".metadata.namespace = \"uaa\"" | kubectl create -f -
+
+# Use Ceph admin secret for now, until we determine how to grant appropriate permissions for non-admin client.
+kubectl get secret ceph-secret-admin -o json --namespace default | jq ".metadata.namespace = \"uaa\"" | kubectl create -f -
 
 helm install helm/uaa \
     --namespace uaa \
@@ -454,7 +456,7 @@ helm install helm/uaa \
     --values scf-config-values.yaml
 
 kubectl create namespace scf
-kubectl get secret ceph-secret -o json --namespace default | jq ".metadata.namespace = \"scf\"" | kubectl create -f -
+kubectl get secret ceph-secret-admin -o json --namespace default | jq ".metadata.namespace = \"scf\"" | kubectl create -f -
 
 helm install helm/cf \
     --namespace scf \
