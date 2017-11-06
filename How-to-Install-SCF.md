@@ -439,7 +439,7 @@ kube:
     # is what the vagrant setup assigns
     external_ip: 10.0.0.154
     storage_class:
-        persistent: fast
+        persistent: persistent
 END
 
 mkdir certs
