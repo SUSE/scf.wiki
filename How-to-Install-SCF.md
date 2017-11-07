@@ -134,7 +134,7 @@ Choose the name of the kube storage class to use, and create the class if it doe
 See section [Storage Classes](#storage-classes) for important notes. To see if you have a
 storage class you can use for scf run the command: `kubectl get storageclasses`.
 
-**Note:** The class created below is of type `hostpath` which is only meant for toy
+**Note:** The `persistent` class created below is of type `hostpath` which is only meant for toy
 examples and is not to be used in production deployments (it's use is disabled in Kubernetes by default).
 
 Here we use the `hostpath` storage class for simplicity of setup. Note that
@@ -150,13 +150,13 @@ kubectl version --short | grep "Server Version"
 For kubernetes 1.5.x:
 
 ```
-echo '{"kind":"StorageClass","apiVersion":"storage.k8s.io/v1beta1","metadata":{"name":"hostpath"},"provisioner":"kubernetes.io/host-path"}' | kubectl create -f -
+echo '{"kind":"StorageClass","apiVersion":"storage.k8s.io/v1beta1","metadata":{"name":"persistent"},"provisioner":"kubernetes.io/host-path"}' | kubectl create -f -
 ```
 
 For kubernetes 1.6.x:
 
 ```
-echo '{"kind":"StorageClass","apiVersion":"storage.k8s.io/v1","metadata":{"name":"hostpath"},"provisioner":"kubernetes.io/host-path"}' | kubectl create -f -
+echo '{"kind":"StorageClass","apiVersion":"storage.k8s.io/v1","metadata":{"name":"persistent"},"provisioner":"kubernetes.io/host-path"}' | kubectl create -f -
 ```
 
 ### Create custom certificates
@@ -203,7 +203,7 @@ kube:
     external_ip: 192.168.77.77
     storage_class:
         # Make sure to change the value in here to whatever storage class you use
-        persistent: hostpath
+        persistent: persistent
 ```
 
 ### Deploy Using Helm
