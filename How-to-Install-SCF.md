@@ -153,7 +153,7 @@ For kubernetes 1.5.x:
 echo '{"kind":"StorageClass","apiVersion":"storage.k8s.io/v1beta1","metadata":{"name":"persistent"},"provisioner":"kubernetes.io/host-path"}' | kubectl create -f -
 ```
 
-For kubernetes 1.6.x:
+For kubernetes 1.6.x and 1.7.x:
 
 ```
 echo '{"kind":"StorageClass","apiVersion":"storage.k8s.io/v1","metadata":{"name":"persistent"},"provisioner":"kubernetes.io/host-path"}' | kubectl create -f -
