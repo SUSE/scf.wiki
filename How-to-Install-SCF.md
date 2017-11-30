@@ -221,13 +221,20 @@ The [previous section](#helm-installation) gave a reference to the Helm document
         --values scf-config-values.yaml
     ```
 
-* With UAA deployed, use Helm to deploy SCF.
+* With UAA deployed and running, get the `internal-ca-cert` for talking to the UAA
+
+    ```
+    CA_CERT="$(kubectl get secret secret --namespace uaa -o jsonpath="{.data['internal-ca-cert']}" | base64 -d -)"
+    ```
+
+* With UAA deployed, use Helm to deploy SCF. This step uses the cert determined by the previous step.
 
     ```
     helm install helm/cf \
         --namespace scf \
         --values certs/scf-cert-values.yaml \
-        --values scf-config-values.yaml
+        --values scf-config-values.yaml \
+        --set "env.HCP_CA_CERT=${CA_CERT}"
     ```
 
 * Wait for everything to be ready:
