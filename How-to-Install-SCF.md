@@ -202,7 +202,6 @@ The [previous section](#helm-installation) gave a reference to the Helm document
     ```
     helm install helm/uaa \
         --namespace uaa \
-        --values certs/uaa-cert-values.yaml \
         --values scf-config-values.yaml
     ```
 
@@ -217,7 +216,6 @@ The [previous section](#helm-installation) gave a reference to the Helm document
     ```
     helm install helm/cf \
         --namespace scf \
-        --values certs/scf-cert-values.yaml \
         --values scf-config-values.yaml \
         --set "env.HCP_CA_CERT=${CA_CERT}"
     ```
@@ -434,9 +432,6 @@ kube:
         persistent: persistent
 END
 
-mkdir certs
-./cert-generator.sh -d 10.0.0.154.nip.io -n scf -o certs
-
 kubectl create namespace uaa
 
 # Use Ceph admin secret for now, until we determine how to grant appropriate permissions for non-admin client.
@@ -444,16 +439,17 @@ kubectl get secret ceph-secret-admin -o json --namespace default | jq ".metadata
 
 helm install helm/uaa \
     --namespace uaa \
-    --values certs/uaa-cert-values.yaml \
     --values scf-config-values.yaml
 
 kubectl create namespace scf
-kubectl get secret ceph-secret-admin -o json --namespace default | jq ".metadata.namespace = \"scf\"" | kubectl create -f -
+kubectl get secret ceph-secret-admin -o json --namespace default |sed's/"namespace": "default"/"namespace": "uaa"/' | kubectl create -f -
+
+CA_CERT="$(kubectl get secret secret --namespace uaa -o jsonpath="{.data['internal-ca-cert']}" | base64 --decode -)"
 
 helm install helm/cf \
     --namespace scf \
-    --values certs/scf-cert-values.yaml \
     --values scf-config-values.yaml
+    --set "env.HCP_CA_CERT=${CA_CERT}"
 ```
 
 ## Removal and Cleanup via helm
