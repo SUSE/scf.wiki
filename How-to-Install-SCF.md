@@ -55,6 +55,8 @@ The important part to know is *this script must be run on different machines*. A
 |node| Run this on the machine that's running the `kubelet` container |
 |kube| Run this on the machine that has access to the Kubernetes cluster via `kubectl` |
 
+_Note: In CaaSP run api on the kube-master, node on the kube-workers, and kube on your desktop/laptop that has kubectl installed and connected to CaaSP._
+
 An example invocation that you might run on the machine running the `apiserver` container might be:
 
 ```bash
