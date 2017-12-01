@@ -265,11 +265,9 @@ helm install stratos-ui/console \
 
 This will install Stratos UI using the configuration that you created in the `scf-config-values.yaml` previously.
 
-The UI should be available via HTTPS on port 8443 of the domain that you configured. For example, if your domain was `cf-dev.io`, you should be able to access the UI in a browser at:
+Please see here - [Accessing the Console](https://github.com/SUSE/stratos-ui/tree/master/deploy/kubernetes#accessing-the-console) - for details on how to determine the URL of your Stratos Console UI.
 
-https://cf-dev.io:8443
-
-You should be able to login with your Cloud Foundry credentials. If you see an upgrade message, please wait up to a minute for the installation to complete.
+When deploying with the SCF config values, you should be able to login with your Cloud Foundry credentials. If you see an upgrade message, please wait up to a minute for the installation to complete.
 
 If you do not wish to use the SCF configuration values, then more information is available on deploying the UI in Kubernetes here - https://github.com/SUSE/stratos-ui/tree/master/deploy/kubernetes.
 
