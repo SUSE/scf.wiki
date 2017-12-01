@@ -11,7 +11,6 @@
 - [SCF Installation](#scf-installation)
     - [Downloading the archive](#downloading-the-archive)
     - [Choosing a Storage Class](#choosing-a-storage-class)
-    - [Create custom certificates](#create-custom-certificates)
     - [Configuring the deployment](#configuring-the-deployment)
     - [Deploy Using Helm](#deploy-using-helm)
     - [Installing the Cloud Foundry UI (Stratos UI)](#installing-the-cloud-foundry-ui-stratos-ui)
@@ -158,20 +157,6 @@ For kubernetes 1.6.x and 1.7.x:
 ```
 echo '{"kind":"StorageClass","apiVersion":"storage.k8s.io/v1","metadata":{"name":"persistent"},"provisioner":"kubernetes.io/host-path"}' | kubectl create -f -
 ```
-
-### Create custom certificates
-
-```
-# From inside our deploy directory
-mkdir certs
-
-# Replace cf-dev.io with your DOMAIN
-./cert-generator.sh -d cf-dev.io -n scf -o certs
-```
-
-**Note:** Choosing a different output directory (`certs`) here will require matching changes to the commands deploying the helm charts, below.
-
-We now have the certificates required by the various components to talk to each other (SCF internals, UAA internals, as well as SCF to UAA).
 
 ### Configuring the deployment
 
