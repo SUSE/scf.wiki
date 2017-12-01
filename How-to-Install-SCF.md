@@ -47,23 +47,23 @@ An easy way of setting up a small single-machine kubernetes cluster with all the
 
 For ease of verification of the above requirements a script ([kube-ready-state-check.sh](https://github.com/SUSE/scf/blob/develop/bin/dev/kube-ready-state-check.sh)) is made available which contains the necessary checks.
 
-To get help invoke this script via
-```
-kube-ready-state-check.sh -h
-```
-This will especially note the various machine categories. When invoked with the name of machine category (`api`, `kube`, and `node`), i.e. like
-```
-kube-ready-state-check.sh kube
-```
-the script will run the tests applicable to the named category.
-Positive results are prefixed with `Verified: `,
-whereas failed requirements are prefixed with `Configuration problem detected:`.
+The important part to know is *this script must be run on different machines*. A machine "category" is defined in the script to tell it which pieces of the script to run. The categories are described below:
 
 |Category|Explanation|
 |---|---|
-|api| Requirements on the hosts for the kube master nodes (running `apiserver`) |
-|kube| Requirements of the cluster itself, via `kubectl` |
-|node| Requirements on the hosts for the kube worker nodes (running `kubelet`) |
+|api| Run this on the machine running the `apiserver` container |
+|node| Run this on the machine that's running the `kubelet` container |
+|kube| Run this on the machine that has access to the Kubernetes cluster via `kubectl` |
+
+An example invocation that you might run on the machine running the `apiserver` container might be:
+
+```bash
+./kube-ready-state-check.sh api
+```
+
+The script will run the tests applicable to the named category.
+Positive results are prefixed with `Verified: `,
+whereas failed requirements are prefixed with `Configuration problem detected:`.
 
 ## Kube DNS
 
