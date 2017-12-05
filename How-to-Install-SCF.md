@@ -307,48 +307,40 @@ To deploy an HA version of SCF, amend the `values.yaml` file you're using with `
 
 ```yaml
 sizing:
-  consul:
-    count: 3
-  nats:
-    count: 2
-  mysql:
-    count: 3
-  diego_database:
-    count: 2
-  router:
-    count: 2
   api:
-    count: 2
-  api_worker:
-    count: 2
-  etcd:
-    count: 3
-  diego_brain:
-    count: 2
-  diego_cc_bridge:
-    count: 2
-  diego_route_emitter:
-    count: 2
-  diego_cell:
-    count: 2
-  diego_access:
-    count: 2
-  loggregator:
-    count: 2
-  doppler:
-    count: 2
-  routing_api:
     count: 2
   cf_usb:
     count: 2
-  clock_global:
+  consul:
+    count: 3
+  diego_access:
+    count: 2
+  diego_api:
+    count: 3
+  diego_brain:
+    count: 2
+  diego_cell:
+    count: 3
+  doppler:
+    count: 2
+  etcd:
+    count: 3
+  loggregator:
+    count: 2
+  mysql:
+    count: 3
+  nats:
+    count: 2
+  router:
+    count: 2
+  routing_api:
     count: 2
 ```
 The below role's HA pods will enter in `passive state` and won't show a ready state:
+* diego-api
 * diego-brain
-* diego-database
-* routing-api
 * mysql
+* routing-api
 
 You can confirm this by looking at the logs inside the container. The logs will state `.consul-lock.acquiring-lock`.
 
