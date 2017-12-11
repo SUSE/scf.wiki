@@ -202,7 +202,7 @@ The [previous section](#helm-installation) gave a reference to the Helm document
 * Deploy UAA
 
     ```
-    helm install helm/uaa \
+    helm install helm/uaa-opensuse \
         --namespace uaa \
         --values scf-config-values.yaml
     ```
@@ -216,7 +216,7 @@ The [previous section](#helm-installation) gave a reference to the Helm document
 * With UAA deployed, use Helm to deploy SCF. This step uses the cert determined by the previous step.
 
     ```
-    helm install helm/cf \
+    helm install helm/cf-opensuse \
         --namespace scf \
         --values scf-config-values.yaml \
         --set "env.HCP_CA_CERT=${CA_CERT}"
