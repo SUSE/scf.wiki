@@ -219,7 +219,7 @@ The [previous section](#helm-installation) gave a reference to the Helm document
     helm install helm/cf-opensuse \
         --namespace scf \
         --values scf-config-values.yaml \
-        --set "env.HCP_CA_CERT=${CA_CERT}"
+        --set "env.UAA_CA_CERT=${CA_CERT}"
     ```
 
 * Wait for everything to be ready:
@@ -443,7 +443,7 @@ CA_CERT="$(kubectl get secret secret --namespace uaa -o jsonpath="{.data['intern
 helm install helm/cf \
     --namespace scf \
     --values scf-config-values.yaml
-    --set "env.HCP_CA_CERT=${CA_CERT}"
+    --set "env.UAA_CA_CERT=${CA_CERT}"
 ```
 
 ## Removal and Cleanup via helm
