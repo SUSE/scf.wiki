@@ -105,8 +105,10 @@ helm install console --name console --namespace ui --values values.yaml
 
 *Note: Only works from within box if nat, external only possible with bridged address or some custom ssh tunneling)*
 
+```bash
 cf api --skip-ssl-validation https://api.VMIPADDRESS.nip.io
 cf login -u admin -p changeme
+```
 
 # Connecting to UI
 
