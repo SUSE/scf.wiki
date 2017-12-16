@@ -127,3 +127,7 @@ k get svc ui:
 Open your web browser and navigate to (change your port to match what you see above):
 
 https://10.9.170.14:31174
+
+# Ports for IaaS use
+
+TCP Ports: 22, 80, 443, 2222, 2793, 4443, 20000-20008
