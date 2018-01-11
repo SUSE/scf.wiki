@@ -191,7 +191,7 @@ kube:
     storage_class:
         # Make sure to change the value in here to whatever storage class you use
         persistent: persistent
-    # The next line is needed for CaaSP 2, but should _not_ be there for CaaSP 1
+    # The next line is needed for CaaSP 2 using CAP 2.6.10-rc3 or older, and should _not_ be there for CaaSP 1
     auth: rbac
 ```
 
@@ -450,7 +450,7 @@ helm install helm/cf \
 
 If the error message:
 ""
-appears when attempting to run helm install, then the RBAC permissions on your Kubernetes installation are a too restrictive.  
+appears when attempting to run helm install, then the RBAC permissions on your Kubernetes installation are too restrictive.  
 Run `kubectl create clusterrolebinding permissive-binding \
   --clusterrole=cluster-admin \
   --user=admin \
