@@ -266,34 +266,73 @@ If you do not wish to use the SCF configuration values, then more information is
 
 ### Using the Universal Service Broker
 
+These example instructions deploy a MySQL server and an according sidecar as Cloud Foundry docker apps and expose the service via USB.
 
 ```
-# Push the mysql sidecar
-cf push msc -o splatform/cf-usb-sidecar-dev-mysql --no-start
+CF_DOMAIN=cf-dev.io # Set to match the DOMAIN value of your config
+CF_MYSQL_DOMAIN="mysql.${CF_DOMAIN}"
+SERVER_APP=mysql
+MYSQL_USER=root
+MYSQL_PASS=testpass
+SIDECAR_API_KEY=secret-key
+SIDECAR_APP=msc
 
-# Use a secret key that will be used by the USB to talk to your sidecar
-cf set-env msc SIDECAR_API_KEY secret-key
+# Create a shared domain
+cf create-shared-domain "${CF_MYSQL_DOMAIN}" --router-group default-tcp
+cf update-quota default --reserved-route-ports -1
 
-# Set the connection parameters for the mysql sidecar
-# This example will connect to the MariaDB instance hosting the CCDB
-cf set-env msc SERVICE_MYSQL_HOST mysql-proxy.cf.svc.cluster.local
-cf set-env msc SERVICE_MYSQL_PORT 3306
-cf set-env msc SERVICE_MYSQL_USER cf-mysql-broker
-cf set-env msc SERVICE_MYSQL_PASS `k exec cf:broker -- env | grep CF_MYSQL_BROKER_DB_PASSWORD | awk -F'=' '{print $2}'`
+# Create a security group
+echo > "internal-services.json" '[{ "destination": "0.0.0.0/0", "protocol": "all" }]'
+cf create-security-group       internal-services-workaround internal-services.json
+cf bind-running-security-group internal-services-workaround
+cf bind-staging-security-group internal-services-workaround
 
-# Start the sidecar
-cf start msc
+# Enable docker support in diego
+cf enable-feature-flag diego_docker
+
+# Deploy mysql server
+cf push --no-start --no-route --health-check-type none "${SERVER_APP}" -o mysql/mysql-server
+cf map-route "${SERVER_APP}" "${CF_MYSQL_DOMAIN}" --random-port
+cf set-env   "${SERVER_APP}" MYSQL_ROOT_PASSWORD "${MYSQL_PASS}"
+cf set-env   "${SERVER_APP}" MYSQL_ROOT_HOST '%'
+cf start     "${SERVER_APP}"
+MYSQL_PORT=`cf routes | grep $CF_MYSQL_DOMAIN | awk '{print $3}'`
+
+# Wait for MySQL to be ready
+function wait_on_port
+{
+  endpoint="${CF_MYSQL_DOMAIN}:${1}"
+  for (( i = 0; i < 12 ; i++ )) ; do
+    if curl --fail -s -o /dev/null "${endpoint}" ; then
+      break
+    fi
+    sleep 5
+  done
+  # Last try, any error will abort the test
+  curl -s "${endpoint}" > /dev/null
+}
+wait_on_port "${MYSQL_PORT}"
+
+# Push the sidecar app
+
+cf push "${SIDECAR_APP}" --no-start -o splatform/cf-usb-sidecar-dev-mysql
+cf set-env "${SIDECAR_APP}" SIDECAR_API_KEY    "${SIDECAR_API_KEY}"
+cf set-env "${SIDECAR_APP}" SERVICE_MYSQL_HOST "${CF_MYSQL_DOMAIN}"
+cf set-env "${SIDECAR_APP}" SERVICE_MYSQL_PORT "${MYSQL_PORT}"
+cf set-env "${SIDECAR_APP}" SERVICE_MYSQL_USER "${MYSQL_USER}"
+cf set-env "${SIDECAR_APP}" SERVICE_MYSQL_PASS "${MYSQL_PASS}"
+cf start   "${SIDECAR_APP}"
 
 # Install cf-usb-plugin from https://github.com/SUSE/cf-usb-plugin/releases
-# download the zip archive you need, unpack it, then
+# Download the zip archive you need, unpack it, then
 cf install-plugin ./cf-plugin-usb
 
-# Check USB is OK
+# Verify that USB is OK
 cf usb info
 
 # Create a driver endpoint to the mysql sidecar
 # Note that the -c ":" is required as a workaround to a known issue
-cf usb create-driver-endpoint my-service https://msc.cf-dev.io secret-key -c ":"
+cf usb create-driver-endpoint my-service "https://${SIDECAR_APP}.${CF_DOMAIN}" "${SIDECAR_API_KEY}" -c ":"
 
 # Check the service is available in the marketplace and use it
 cf marketplace
