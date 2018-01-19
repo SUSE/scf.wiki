@@ -352,8 +352,6 @@ sizing:
     count: 2
   consul:
     count: 3
-  diego_access:
-    count: 2
   diego_api:
     count: 3
   diego_brain:
@@ -366,8 +364,6 @@ sizing:
     count: 3
   loggregator:
     count: 2
-  mysql:
-    count: 3
   nats:
     count: 2
   router:
