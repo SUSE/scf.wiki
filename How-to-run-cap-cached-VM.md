@@ -12,8 +12,16 @@ the VM image that's been provided.
 
 ```bash
 # An example of using the images storage directory in a home directory
-# to create a disk image that's based off of the image you download
+# to create a disk image that's based off of the image you download.
+# 
+# Providing the absolute path to the original file is required.
 qemu-img create -b ~/images/cap.scf-2.4.1-beta3-12f5d3a8.console-0.9.9.qcow2 -f qcow2 ~/images/scf-ephemeral.qcow2
+
+# Ensure the network has been started:
+virsh net-start default
+
+virt-install --connect=qemu:///system --name=scf --ram=$((16*1024)) --vcpus=2 --disk path=/home/alexh/sandbox/scf-ephemeral.qcow2,format=qcow2 --import
+
 ```
 
 # Logging in
@@ -25,6 +33,13 @@ to find the ip with `ip -4 -o a` since libvirt won't know the vm ip in bridged m
 ```bash
 sudo virsh domifaddr <name-of-vm>
 ssh scf@<ip-address>
+```
+
+If the `domifaddr` command isn't available, an alternate way to find the IP is to get the MAC address, then find the DHCP lease information:
+
+```bash
+MAC=$(virsh dumpxml scf | grep "mac address" |sed "s/.*'\(.*\)'.*/\1/g")
+grep ${MAC} /var/lib/libvirt/dnsmasq/default.leases
 ```
 
 Credentials are:
