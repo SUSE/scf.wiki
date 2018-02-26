@@ -380,9 +380,6 @@ You can confirm this by looking at the logs inside the container. The logs will 
 
 #### Known Issues
 
-- upgrading from a basic deployment to an HA one is not currently possible,
-  because secrets get rotated even though `reuse-values` is specified when doing
-  `helm upgrade`
 - roles that cannot be scaled:
   - `mysql-proxy` (needs a proper active/passive configuration)
   - `tcp-router` (no strategy for exposing ports correctly)
@@ -395,6 +392,9 @@ You can confirm this by looking at the logs inside the container. The logs will 
   and fast storage
 - when moving from a basic deployment to an HA one, the platform will be
   unavailable while the upgrade is happening
+- ~~upgrading from a basic deployment to an HA one is not currently possible,
+  because secrets get rotated even though `reuse-values` is specified when doing
+  `helm upgrade`~~ (jandubois: secrets should not get rotated when doing a `helm upgrade` ever since we switched to using the scf-secrets-generator mechanism)
 
 ### Testing the Deployment
 
