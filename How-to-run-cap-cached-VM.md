@@ -146,8 +146,10 @@ k get svc ui:
 We need to look for the port of the console-ui-ext service, and we need it's external port
 and IP. In this example what we would enter into our web browser would be the following:
 
-```
-https://10.9.170.14:31174
+```bash
+CONSOLE_PORT=$(k get svc ui:console-ui-ext -o jsonpath='{.spec.ports[0].nodePort}')
+CONSOLE_IP=$(k get svc ui:console-ui-ext -o jsonpath='{.spec.externalIPs[0]}')
+echo https://${CONSOLE_IP}:${CONSOLE_PORT}
 ```
 
 # Ports for IaaS use
