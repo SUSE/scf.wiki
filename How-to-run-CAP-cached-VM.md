@@ -142,7 +142,7 @@ k get svc ui:
 # console-ui-ext    NodePort    10.254.30.135   10.9.170.14   8443:31174/TCP   3m
 ```
 
-We need to look for the port of the console-ui-ext service, and we need it's external port
+We need to look for the port of the console-ui-ext service, and we need its external port
 and IP. In this example what we would enter into our web browser would be the following:
 
 ```bash
