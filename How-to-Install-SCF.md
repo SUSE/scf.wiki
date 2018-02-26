@@ -359,7 +359,7 @@ sizing:
   diego_cell:
     count: 3
   doppler:
-    count: 2
+    count: 1
   etcd:
     count: 3
   loggregator:
