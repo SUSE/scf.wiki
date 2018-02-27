@@ -64,7 +64,7 @@ echo '{"kind":"StorageClass","apiVersion":"storage.k8s.io/v1","metadata":{"name"
 
 # Configuration
 
-Put the following configuration in `values.yaml`, ensure to change all the places with `VMIPADDRESS` to the address of the VM (`ip -4 -o a` to find it):
+Put the following configuration in `values.yaml`, ensure to change all the places with `VMIPADDRESS` to the address of the VM:
 
 ```yaml
 env:
@@ -127,7 +127,7 @@ helm install console --name console --namespace ui --values values.yaml
 
 # Connecting to SCF
 
-*Note: Only works from within box if nat, external only possible with bridged address or some custom ssh tunneling)*
+*Note: Only works from within box if NAT, external only possible with bridged address or some custom ssh tunnelling)*
 
 ```bash
 cf api --skip-ssl-validation https://api.VMIPADDRESS.nip.io
@@ -136,7 +136,7 @@ cf login -u admin -p changeme
 
 # Connecting to UI
 
-*Note: Only works from within box if nat, external only possible with bridged address or some custom ssh tunneling)*
+*Note: Only works from within box if NAT, external only possible with bridged address or some custom ssh tunnelling)*
 
 First we need to get the port that it's running on
 
