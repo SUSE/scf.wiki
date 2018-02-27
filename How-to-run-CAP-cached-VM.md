@@ -21,6 +21,7 @@ qemu-img create -b ~/images/cap.scf-opensuse-2.7.0.cf1.9.0.0.g2d95fcb5.console-1
 virsh net-start default
 
 # Start the instance
+# Adjust the amount of RAM depending on your host system. 10G is the minimum.
 virt-install --connect=qemu:///system --name=scf --ram=$((16*1024)) --vcpus=2 --disk path=~/images/scf-ephemeral.qcow2,format=qcow2 --import
 ```
 
