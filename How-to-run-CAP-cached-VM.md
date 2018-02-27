@@ -127,7 +127,7 @@ helm install console --name console --namespace ui --values values.yaml
 
 # Connecting to SCF
 
-*Note: Only works from within box if NAT, external only possible with bridged address or some custom ssh tunnelling)*
+*Note: Only works from within the VM or the host running the VM if NAT, external access is only possible with a bridged address or some custom ssh tunnelling*
 
 ```bash
 cf api --skip-ssl-validation https://api.VMIPADDRESS.nip.io
@@ -136,7 +136,7 @@ cf login -u admin -p changeme
 
 # Connecting to UI
 
-*Note: Only works from within box if NAT, external only possible with bridged address or some custom ssh tunnelling)*
+*Note: Only works from within the VM or the host running the VM if NAT, external access is only possible with a bridged address or some custom ssh tunnelling*
 
 First we need to get the port that it's running on
 
