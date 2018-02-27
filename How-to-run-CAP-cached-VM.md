@@ -27,19 +27,26 @@ virt-install --connect=qemu:///system --name=scf --ram=$((16*1024)) --vcpus=2 --
 
 # Logging in
 
-You can usually find the vm image ip address using (if using nat), though I tested
-with a bridged interface, it shouldn't matter, but you'll have to log in via the terminal
-to find the ip with `ip -4 -o a` since libvirt won't know the vm ip in bridged mode.
+## NAT Mode
 
 ```bash
 sudo virsh domifaddr <name-of-vm>
-ssh scf@<ip-address>
 ```
 If the `domifaddr` command isn't available, an alternate way to find the IP is to get the MAC address, then look in the DHCP lease information:
 
 ```bash
 MAC=$(virsh dumpxml scf | grep "mac address" |sed "s/.*'\(.*\)'.*/\1/g")
 grep ${MAC} /var/lib/libvirt/dnsmasq/default.leases
+```
+
+## Bridged Mode
+
+If you're using bridged mode, you'll have to log in via the terminal to find the IP with `ip -4 -o a` since libvirt won't know the VM IP.
+
+## Connecting via SSH
+
+```bash
+ssh scf@<ip-address>
 ```
 
 Credentials are:
