@@ -41,7 +41,7 @@ grep ${MAC} /var/lib/libvirt/dnsmasq/default.leases
 
 ## Bridged Mode
 
-If you're using bridged mode, you'll have to log in via the terminal to find the IP with `ip -4 -o a` since libvirt won't know the VM IP.
+Bridged mode is not recommended due to the complexity of setting up port forwarding for the various components. If you're using bridged mode, libvirt won't know the VM IP. You'll have to log in to the VM via a console to find the IP with `ip -4 -o a` instead.
 
 ## Connecting via SSH
 
