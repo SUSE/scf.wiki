@@ -114,9 +114,7 @@ CA_CERT="$(kubectl get secret secret --namespace uaa -o jsonpath="{.data['intern
 ## Installing CF
 
 ```bash
-# The cert below has been renamed recently, so we'll set both values to ensure
-# these instructions stay good for longer.
-helm install helm/cf-opensuse/ -n scf --namespace scf --values values.yaml --set "env.UAA_CA_CERT=${CA_CERT}" --set "env.HCP_CA_CERT=${CA_CERT}"
+helm install helm/cf-opensuse/ -n scf --namespace scf --values values.yaml --set "env.UAA_CA_CERT=${CA_CERT}"
 ```
 
 ## Installing Web UI
