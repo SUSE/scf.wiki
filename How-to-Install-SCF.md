@@ -210,8 +210,9 @@ The [previous section](#helm-installation) gave a reference to the Helm document
 * With UAA deployed and running, get the `internal-ca-cert` for talking to the UAA
 
     ```
-    CA_CERT="$(kubectl get secret secret --namespace uaa -o jsonpath="{.data['internal-ca-cert']}" | base64 --decode -)"
+    CA_CERT="$(kubectl get secret secret-1 --namespace uaa -o jsonpath="{.data['internal-ca-cert']}" | base64 --decode -)"
     ```
+    Note that the numerical suffix on the secret name will change if you upgrade the chart; please check `helm list` or `kubectl get secrets --namespace uaa` for the correct number.
 
 * With UAA deployed, use Helm to deploy SCF. This step uses the cert determined by the previous step.
 
