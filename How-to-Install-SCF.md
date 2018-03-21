@@ -238,7 +238,7 @@ Stratos UI is also deployed using Helm.
 Add the Stratos UI Helm Repository with the command:
 
 ```
-helm repo add stratos-ui https://suse.github.io/stratos-ui
+helm repo add stratos-ui https://cloudfoundry-incubator.github.io/stratos
 ```
 
 Deploy Stratos UI: (do this from the folder where you created the `scf-config-values.yaml` configuration file)
