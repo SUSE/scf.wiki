@@ -178,12 +178,6 @@ env:
     # Password for SCF to authenticate with UAA
     UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
 
-    # UAA host/port that SCF will talk to. If you have a custom UAA
-    # provide its host and port here. If you are using the UAA that comes
-    # with the SCF distribution, simply use the two values below and
-    # substitute the cf-dev.io for your DOMAIN used above.
-    UAA_HOST: uaa.cf-dev.io
-    UAA_PORT: 2793
 kube:
     # The IP address assigned to the kube node pointed to by the domain. The example value here
     # is what the vagrant setup assigns, you will likely need to change it.
