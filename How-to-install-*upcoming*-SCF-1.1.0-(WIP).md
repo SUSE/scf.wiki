@@ -443,11 +443,6 @@ env:
 
     # Password for SCF to authenticate with UAA
     UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
-
-    # UAA host/port that SCF will talk to. The example values here are
-    # for the UAA deployment included with the SCF distribution.
-    UAA_HOST: uaa.10.0.0.154.nip.io
-    UAA_PORT: 2793
 kube:
     # The IP address assigned to the kube node. The example value here
     # is what the vagrant setup assigns
