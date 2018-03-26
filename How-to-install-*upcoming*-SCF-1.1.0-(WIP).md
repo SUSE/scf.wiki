@@ -181,7 +181,8 @@ env:
 kube:
     # The IP address assigned to the kube node pointed to by the domain. The example value here
     # is what the vagrant setup assigns, you will likely need to change it.
-    external_ip: 192.168.77.77
+    external_ips: 
+    - 192.168.77.77
     storage_class:
         # Make sure to change the value in here to whatever storage class you use
         persistent: persistent
@@ -450,7 +451,8 @@ env:
 kube:
     # The IP address assigned to the kube node. The example value here
     # is what the vagrant setup assigns
-    external_ip: 10.0.0.154
+    external_ips: 
+    - 10.0.0.154
     storage_class:
         persistent: persistent
 END
