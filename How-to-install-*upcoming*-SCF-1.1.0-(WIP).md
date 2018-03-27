@@ -432,16 +432,10 @@ There are some slight changes when running SCF on CaaSP. Main difference in the 
 ```
 cat > scf-config-values.yaml <<END
 env:
-    # Password for the cluster
-    CLUSTER_ADMIN_PASSWORD: changeme
-
     # Domain for SCF. DNS for *.DOMAIN must point to the kube node's
     # external ip. This must match the value passed to the
     # cert-generator.sh script.
     DOMAIN: 10.0.0.154.nip.io
-
-    # Password for SCF to authenticate with UAA
-    UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
 kube:
     # The IP address assigned to the kube node. The example value here
     # is what the vagrant setup assigns
@@ -449,6 +443,12 @@ kube:
     - 10.0.0.154
     storage_class:
         persistent: persistent
+secrets:
+    # Password for the cluster
+    CLUSTER_ADMIN_PASSWORD: changeme
+
+    # Password for SCF to authenticate with UAA
+    UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
 END
 
 kubectl create namespace uaa
