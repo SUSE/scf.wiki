@@ -166,12 +166,6 @@ Next create a values.yaml file (the rest of the docs assume filename: `scf-confi
 the values to suit your installation.
 
 ```yaml
-secrets:
-    # Password for the cluster
-    CLUSTER_ADMIN_PASSWORD: changeme
-
-    # Password for SCF to authenticate with UAA
-    UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
 env:
     # Domain for SCF. DNS for *.DOMAIN must point to the a kube node's (not master)
     # external ip. This must match the value passed to the
@@ -187,6 +181,12 @@ kube:
         persistent: persistent
     # The next line is needed for CaaSP 2 using CAP 2.6.10-rc3 or older, and should _not_ be there for CaaSP 1
     auth: rbac
+secrets:
+    # Password for the cluster
+    CLUSTER_ADMIN_PASSWORD: changeme
+
+    # Password for SCF to authenticate with UAA
+    UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
 ```
 
 ### Deploy Using Helm
