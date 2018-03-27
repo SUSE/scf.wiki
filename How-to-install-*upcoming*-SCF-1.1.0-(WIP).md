@@ -166,18 +166,17 @@ Next create a values.yaml file (the rest of the docs assume filename: `scf-confi
 the values to suit your installation.
 
 ```yaml
-env:
+secrets:
     # Password for the cluster
     CLUSTER_ADMIN_PASSWORD: changeme
 
+    # Password for SCF to authenticate with UAA
+    UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
+env:
     # Domain for SCF. DNS for *.DOMAIN must point to the a kube node's (not master)
     # external ip. This must match the value passed to the
     # cert-generator.sh script.
     DOMAIN: cf-dev.io
-
-    # Password for SCF to authenticate with UAA
-    UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
-
 kube:
     # The IP address assigned to the kube node pointed to by the domain. The example value here
     # is what the vagrant setup assigns, you will likely need to change it.
