@@ -118,7 +118,6 @@ cd    deploy
 
 ```bash
 > ls
-cert-generator.sh*
 helm/
 kube/
 kube-ready-state-check.sh*
@@ -166,27 +165,45 @@ Next create a values.yaml file (the rest of the docs assume filename: `scf-confi
 the values to suit your installation.
 
 ```yaml
-env:
-    # Domain for SCF. DNS for *.DOMAIN must point to the a kube node's (not master)
-    # external ip. This must match the value passed to the
-    # cert-generator.sh script.
-    DOMAIN: cf-dev.io
-kube:
-    # The IP address assigned to the kube node pointed to by the domain. The example value here
-    # is what the vagrant setup assigns, you will likely need to change it.
-    external_ips: 
-    - 192.168.77.77
-    storage_class:
-        # Make sure to change the value in here to whatever storage class you use
-        persistent: persistent
-    # The next line is needed for CaaSP 2 using CAP 2.6.10-rc3 or older, and should _not_ be there for CaaSP 1
-    auth: rbac
 secrets:
-    # Password for the cluster
+    # Password for user 'admin' in the cluster
     CLUSTER_ADMIN_PASSWORD: changeme
 
     # Password for SCF to authenticate with UAA
     UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
+
+env:
+    # Domain for SCF. DNS for *.DOMAIN must point to a kube node's (not master)
+    # external ip address.
+    DOMAIN: cf-dev.io
+
+
+    # UAA host/port that SCF will talk to. If you have a custom UAA
+    # provide its host and port here. If you are using the UAA that comes
+    # with the SCF distribution, simply use the two values below and
+    # substitute the cf-dev.io for your DOMAIN used above.
+    UAA_HOST: uaa.cf-dev.io
+    UAA_PORT: 2793
+kube:
+    # The IP address assigned to the kube node pointed to by the domain. 
+    external_ip: 192.168.77.77
+    storage_class:
+        # Make sure to change the value in here to whatever storage class you use
+        persistent: "persistent"
+        shared: "shared"
+    # The registry the images will be fetched from. The values below should work for
+    # a default installation from the suse registry.
+    registry:
+       hostname: "staging.registry.howdoi.website"
+       username: "legituser"
+       password: "" <- fill this out
+    organization: "splatform"
+#       hostname: "registry.suse.com"
+#       username: ""
+#       password: ""
+#    organization: "cap"
+
+    auth: rbac
 ```
 
 ### Deploy Using Helm
@@ -204,9 +221,9 @@ The [previous section](#helm-installation) gave a reference to the Helm document
 * With UAA deployed and running, get the `internal-ca-cert` for talking to the UAA
 
     ```
-    CA_CERT="$(kubectl get secret secret-1 --namespace uaa -o jsonpath="{.data['internal-ca-cert']}" | base64 --decode -)"
+    CA_CERT="$(kubectl get secret secrets-2.7.3-1 --namespace uaa -o jsonpath="{.data['internal-ca-cert']}" | base64 --decode -)"
     ```
-    Note that the numerical suffix on the secret name will change if you upgrade the chart; please check `helm list` or `kubectl get secrets --namespace uaa` for the correct number.
+    Note that secrets are versioned and the numerical suffix on the secret name will change if you upgrade the chart; please check `helm list` or `kubectl get secrets --namespace uaa` for the correct number.
 
 * With UAA deployed, use Helm to deploy SCF. This step uses the cert determined by the previous step.
 
@@ -214,7 +231,7 @@ The [previous section](#helm-installation) gave a reference to the Helm document
     helm install helm/cf-opensuse \
         --namespace scf \
         --values scf-config-values.yaml \
-        --set "env.UAA_CA_CERT=${CA_CERT}"
+        --set "secrets.UAA_CA_CERT=${CA_CERT}"
     ```
 
 * Wait for everything to be ready:
