@@ -9,6 +9,7 @@
 - [Cloud Foundry Console UI (Stratos UI)](#cloud-foundry-console-ui-stratos-ui)
 - [Helm installation](#helm-installation)
 - [SCF Installation](#scf-installation)
+    - [Known Issues](#known-issues)
     - [Downloading the archive](#downloading-the-archive)
     - [Choosing a Storage Class](#choosing-a-storage-class)
     - [Configuring the deployment](#configuring-the-deployment)
@@ -104,6 +105,23 @@ To install Helm see
 * https://docs.helm.sh/using_helm/#quickstart
 
 ## SCF Installation
+
+### Known Issues
+
+#### Recovering a failed installation/upgrade
+
+If an installation or upgrade results in a failed installation with StatefulSet roles not coming online, subsequent upgrades must be followed by manually restarting the pods in the offline StatefulSet roles.
+
+This happens because Kubernetes won't replace a previous generation pod of a StatefulSet unless it's alive _and_ *ready*.
+To recover, you must manually delete the pods of the failing StatefulSets:
+
+```
+# Look and see which StatefulSets are not ok (*desired* count is more than *current* count)
+kubectl get sts --namespace NAMESPACE
+
+# Delete the offending pods
+kubectl delete pods -l skiff-role-name=STATEFULSET_NAME --namespace NAMESPACE
+```
 
 ### Downloading the archive
 
