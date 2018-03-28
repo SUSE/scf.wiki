@@ -165,18 +165,10 @@ Next create a values.yaml file (the rest of the docs assume filename: `scf-confi
 the values to suit your installation.
 
 ```yaml
-secrets:
-    # Password for user 'admin' in the cluster
-    CLUSTER_ADMIN_PASSWORD: changeme
-
-    # Password for SCF to authenticate with UAA
-    UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
-
 env:
     # Domain for SCF. DNS for *.DOMAIN must point to a kube node's (not master)
     # external ip address.
     DOMAIN: cf-dev.io
-
 
     # UAA host/port that SCF will talk to. If you have a custom UAA
     # provide its host and port here. If you are using the UAA that comes
@@ -191,19 +183,27 @@ kube:
         # Make sure to change the value in here to whatever storage class you use
         persistent: "persistent"
         shared: "shared"
+
     # The registry the images will be fetched from. The values below should work for
     # a default installation from the suse registry.
     registry:
-       hostname: "staging.registry.howdoi.website"
-       username: "legituser"
-       password: "" <- fill this out
-    organization: "splatform"
 #       hostname: "registry.suse.com"
 #       username: ""
 #       password: ""
 #    organization: "cap"
+       hostname: "staging.registry.howdoi.website"
+       username: "legituser"
+       password: "" <- fill this out
+    organization: "splatform"
 
     auth: rbac
+
+secrets:
+    # Password for user 'admin' in the cluster
+    CLUSTER_ADMIN_PASSWORD: changeme
+
+    # Password for SCF to authenticate with UAA
+    UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
 ```
 
 ### Deploy Using Helm
