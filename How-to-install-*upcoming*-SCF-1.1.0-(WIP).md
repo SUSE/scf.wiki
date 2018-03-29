@@ -231,15 +231,17 @@ The [previous section](#helm-installation) gave a reference to the Helm document
 * Deploy UAA
 
     ```
-    helm install helm/uaa-opensuse \
+    helm install helm/uaa \
         --namespace uaa \
-        --values scf-config-values.yaml
+        --values scf-config-values.yaml \
+        --name uaa
     ```
 
 * With UAA deployed and running, get the `internal-ca-cert` for talking to the UAA
 
     ```
-    CA_CERT="$(kubectl get secret secrets-2.7.3-1 --namespace uaa -o jsonpath="{.data['internal-ca-cert']}" | base64 --decode -)"
+    SECRET=$(kubectl get pod mysql-0 --namespace uaa -o jsonpath='{@.spec.containers[0].env[?(@.name=="MONIT_PASSWORD")].valueFrom.secretKeyRef.name}')
+    CA_CERT="$(kubectl get secret $SECRET --namespace uaa -o jsonpath="{.data['internal-ca-cert']}" | base64 --decode -)"
     ```
     Note that secrets are versioned and the numerical suffix on the secret name will change if you upgrade the chart; please check `helm list` or `kubectl get secrets --namespace uaa` for the correct number.
 
@@ -248,6 +250,7 @@ The [previous section](#helm-installation) gave a reference to the Helm document
     ```
     helm install helm/cf-opensuse \
         --namespace scf \
+        --name scf
         --values scf-config-values.yaml \
         --set "secrets.UAA_CA_CERT=${CA_CERT}"
     ```
