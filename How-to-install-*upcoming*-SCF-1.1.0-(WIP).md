@@ -403,6 +403,8 @@ sizing:
     count: 3
   loggregator:
     count: 2
+  mysql-proxy:
+    count: 2
   nats:
     count: 2
   router:
@@ -420,7 +422,6 @@ You can confirm this by looking at the logs inside the container. The logs will 
 #### Known Issues
 
 - roles that cannot be scaled:
-  - `mysql-proxy` (needs a proper active/passive configuration)
   - `tcp-router` (no strategy for exposing ports correctly)
   - `blobstore` (needs shared volume support and an active/passive configuration)
 - some roles follow an active/passive scaling model, meaning all pods
