@@ -119,7 +119,7 @@ error (when visiting https://uaa.751lsjkq.mydomain.com:2793/login):
 ```
 The subdomain does not map to a valid identity zone.
 ```
-the reason is the way uaa matches hostnames internally and is should probably be considered a bug in UAA (ticket link will be added soon).
+the reason is the way uaa matches hostnames internally and is should probably be considered a bug in UAA (https://github.com/cloudfoundry/uaa/issues/797).
 
 #### Recovering a failed installation/upgrade
 
