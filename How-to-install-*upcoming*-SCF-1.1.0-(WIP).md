@@ -108,6 +108,19 @@ To install Helm see
 
 ### Known Issues
 
+#### Mixed case DOMAINs in values.yaml
+
+Using something like this in the scf-config-values.yaml will results in an error:
+
+```UAA_HOST: uaa.751LSjkQ.mydomain.com```
+
+error (when visiting https://uaa.751lsjkq.mydomain.com:2793/login):
+
+```
+The subdomain does not map to a valid identity zone.
+```
+the reason is the way uaa matches hostnames internally and is should probably be considered a bug in UAA (ticket link will be added soon).
+
 #### Recovering a failed installation/upgrade
 
 If an installation or upgrade results in a failed installation with StatefulSet roles not coming online, subsequent upgrades must be followed by manually restarting the pods in the offline StatefulSet roles.
