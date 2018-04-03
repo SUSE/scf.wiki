@@ -297,7 +297,7 @@ cf map-route "${SERVER_APP}" "${CF_MYSQL_DOMAIN}" --random-port
 cf set-env   "${SERVER_APP}" MYSQL_ROOT_PASSWORD "${MYSQL_PASS}"
 cf set-env   "${SERVER_APP}" MYSQL_ROOT_HOST '%'
 cf start     "${SERVER_APP}"
-MYSQL_PORT=`cf routes | grep $CF_MYSQL_DOMAIN | awk '{print $3}'`
+MYSQL_PORT=$(cf routes | grep ${CF_MYSQL_DOMAIN} | awk '{print $3}')
 
 # Wait for MySQL to be ready
 function wait_on_port
