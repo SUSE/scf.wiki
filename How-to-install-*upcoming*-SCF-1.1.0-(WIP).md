@@ -259,8 +259,9 @@ The [previous section](#helm-installation) gave a reference to the Helm document
 * With UAA deployed and running, get the `internal-ca-cert` for talking to the UAA
 
     ```
-    SECRET=$(kubectl get pod mysql-0 --namespace uaa -o jsonpath='{@.spec.containers[0].env[?(@.name=="MONIT_PASSWORD")].valueFrom.secretKeyRef.name}')
+    SECRET=$(kubectl get pods --namespace uaa -o jsonpath='{.items[*].spec.containers[?(.name=="uaa")].env[?(.name=="INTERNAL_CA_CERT")].valueFrom.secretKeyRef.name})'
     CA_CERT="$(kubectl get secret $SECRET --namespace uaa -o jsonpath="{.data['internal-ca-cert']}" | base64 --decode -)"
+
     ```
     Note that secrets are versioned and the numerical suffix on the secret name will change if you upgrade the chart; please check `helm list` or `kubectl get secrets --namespace uaa` for the correct number.
 
