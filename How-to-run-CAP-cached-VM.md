@@ -67,17 +67,17 @@ echo '{"kind":"StorageClass","apiVersion":"storage.k8s.io/v1","metadata":{"name"
 Put the following configuration in `values.yaml`, ensure to change all the places with `VMIPADDRESS` to the address of the VM:
 
 ```yaml
-env:
+secrets:
     # Password for the cluster
     CLUSTER_ADMIN_PASSWORD: changeme
 
+    # Password for SCF to authenticate with UAA
+    UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
+env:
     # Domain for SCF. DNS for *.DOMAIN must point to the a kube node's (not master)
     # external ip. This must match the value passed to the
     # cert-generator.sh script.
     DOMAIN: VMIPADDRESS.nip.io
-
-    # Password for SCF to authenticate with UAA
-    UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
 
     # UAA host/port that SCF will talk to. If you have a custom UAA
     # provide its host and port here. If you are using the UAA that comes
@@ -88,7 +88,8 @@ env:
 kube:
     # The IP address assigned to the kube node pointed to by the domain. The example value here
     # is what the vagrant setup assigns, you will likely need to change it.
-    external_ip: VMIPADDRESS
+    external_ips:
+    - VMIPADDRESS
     storage_class:
             # Make sure to change the value in here to whatever storage class you use
             persistent: persistent
@@ -108,13 +109,14 @@ Ensure UAA is ready 1/1 (`k get pods :` can show you this) before continuing.
 
 ```bash
 # Put this in a variable for the next statement
-CA_CERT="$(kubectl get secret secret --namespace uaa -o jsonpath="{.data['internal-ca-cert']}" | base64 --decode -)"
+# Use kubectl get secrets --namespace uaa to find version and revision to apply
+CA_CERT="$(kubectl get secret secrets-VERSION-REVISION --namespace uaa -o jsonpath="{.data['internal-ca-cert']}" | base64 --decode -)"
 ```
 
 ## Installing CF
 
 ```bash
-helm install helm/cf-opensuse/ -n scf --namespace scf --values values.yaml --set "env.UAA_CA_CERT=${CA_CERT}"
+helm install helm/cf-opensuse/ -n scf --namespace scf --values values.yaml --set "secrets.UAA_CA_CERT=${CA_CERT}"
 ```
 
 ## Installing Web UI
