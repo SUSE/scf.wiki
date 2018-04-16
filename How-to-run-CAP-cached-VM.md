@@ -2,7 +2,7 @@
 
 ```bash
 # Save this file to somewhere libvirt can access it
-wget https://s3.amazonaws.com/cf-opensusefs2/vagrant/cap.scf-opensuse-2.7.0.cf1.9.0.0.g2d95fcb5.console-1.0.0.qcow2
+wget https://s3.amazonaws.com/cf-opensusefs2/vagrant/cap.scf-opensuse-2.8.0.cf1.15.0.0.g5aa8b036.console-1.1.0.qcow2
 ```
 
 # Import and Start VM
@@ -15,7 +15,7 @@ the VM image that's been provided.
 # to create a disk image that's based off of the image you download.
 # 
 # Providing the absolute path to the original file is required.
-qemu-img create -b ~/images/cap.scf-opensuse-2.7.0.cf1.9.0.0.g2d95fcb5.console-1.0.0.qcow2 -f qcow2 ~/images/scf-ephemeral.qcow2
+qemu-img create -b ~/images/cap.scf-opensuse-2.8.0.cf1.15.0.0.g5aa8b036.console-1.1.0.qcow2 -f qcow2 ~/images/scf-ephemeral.qcow2
 
 # Ensure the network has been started:
 virsh net-start default
