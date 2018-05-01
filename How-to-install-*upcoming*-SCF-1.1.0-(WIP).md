@@ -417,7 +417,7 @@ sizing:
     count: 3
   loggregator:
     count: 2
-  mysql-proxy:
+  mysql_proxy:
     count: 2
   nats:
     count: 2
