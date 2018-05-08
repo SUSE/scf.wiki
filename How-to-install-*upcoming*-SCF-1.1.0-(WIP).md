@@ -201,8 +201,6 @@ env:
     # external ip address.
     DOMAIN: cf-dev.io
 
-    #### The UAA hostname is hardcoded to uaa.$DOMAIN, so shouldn't be 
-    #### specified when deploying 
     # UAA host/port that SCF will talk to. If you have a custom UAA
     # provide its host and port here. If you are using the UAA that comes
     # with the SCF distribution, simply use the two values below and
