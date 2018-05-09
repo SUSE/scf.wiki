@@ -525,7 +525,7 @@ CA_CERT="$(kubectl get secret secret --namespace uaa -o jsonpath="{.data['intern
 helm install helm/cf \
     --namespace scf \
     --values scf-config-values.yaml
-    --set "env.UAA_CA_CERT=${CA_CERT}"
+    --set "secrets.UAA_CA_CERT=${CA_CERT}"
 ```
 
 ## Non-permissive RBAC on CaaSP 2
