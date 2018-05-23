@@ -402,7 +402,7 @@ sizing:
   cf_usb:
     count: 2
   consul:
-    count: 3
+    count: 1
   diego_api:
     count: 3
   diego_brain:
