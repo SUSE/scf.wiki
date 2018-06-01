@@ -379,11 +379,11 @@ cf start   "${SIDECAR_APP}"
 cf install-plugin ./cf-plugin-usb
 
 # Verify that USB is OK
-cf usb info
+cf usb-info
 
 # Create a driver endpoint to the mysql sidecar
 # Note that the -c ":" is required as a workaround to a known issue
-cf usb create-driver-endpoint my-service "https://${SIDECAR_APP}.${CF_DOMAIN}" "${SIDECAR_API_KEY}" -c ":"
+cf usb-create-driver-endpoint my-service "https://${SIDECAR_APP}.${CF_DOMAIN}" "${SIDECAR_API_KEY}" -c ":"
 
 # Check the service is available in the marketplace and use it
 cf marketplace
