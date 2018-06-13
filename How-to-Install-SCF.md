@@ -29,7 +29,7 @@
 
 The various machines (`api`, `kube`, and `node`) of the kubernetes cluster must be configured in a particular way to support the execution of `SCF`. These requirements are, in general:
 
-* Kubernetes API versions 1.5.x-1.6.x
+* Kubernetes API versions 1.8+ (tested on 1.9)
 * Kernel parameters `swapaccount=1`
 * `docker info` must not show `aufs` as the storage driver.
 * `kube-dns` must be be running and be fully ready. See section [Kube DNS](#kube-dns).
