@@ -520,11 +520,14 @@ helm install helm/cf \
 If the error message:
 ""
 appears when attempting to run helm install, then the RBAC permissions on your Kubernetes installation are too restrictive.  
-Run `kubectl create clusterrolebinding permissive-binding \
+Run 
+```
+  kubectl create clusterrolebinding permissive-binding \
   --clusterrole=cluster-admin \
   --user=admin \
   --user=kubelet \
-  --group=system:serviceaccounts`
+  --group=system:serviceaccounts
+```
 this makes the underlying Kubernetes less restrictive and installation can continue ref:
  [https://kubernetes.io/docs/admin/authorization/rbac/#permissive-rbac-permissions](https://kubernetes.io/docs/admin/authorization/rbac/#permissive-rbac-permissions)
 
