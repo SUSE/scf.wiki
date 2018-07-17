@@ -2,6 +2,8 @@
 
 You will need to follow the guide [here](https://docs.aws.amazon.com/eks/latest/userguide/getting-started.html) to deploy a cluster with EKS.
 
+Make sure to use node instance sizes that are at least a `t2.large`. Anything smaller won't fit a diego cell properly.
+
 Once you have a running cluster, and you can do `kubectl get nodes` and you can see `Ready` nodes, please continue.
 
 ## The Helm CLI and tiller
