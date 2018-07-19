@@ -8,7 +8,7 @@ Once you have a running cluster, and you can do `kubectl get nodes` and you can 
 
 ## Disk space
 
-Usually EC2 nodes come with 20GB of disk space. This is insufficient foer a cap deployment. Make sure you increase the disk space per node after creating the kubernetes cluster:
+Usually EC2 nodes come with 20GB of disk space. This is insufficient for a cap deployment. Make sure you increase the disk space for each node after creating the kubernetes cluster:
 
 * go to Services -> EC2
 * select Volumes
