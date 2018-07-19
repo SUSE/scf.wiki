@@ -13,7 +13,8 @@ Usually EC2 nodes come with 20GB of disk space. This is insufficient foer a cap 
 * go to Services -> EC2
 * select Volumes
 * increase the size for all volumes attached to your nodes from 20GB to a larger size (at least 60GB)
-* login to each node and run ```sudo growpart /dev/nvme0n1 1 && sudo xfs_growfs -d /``` (these commands might change depending on the actual disk device and/or the filesystem in use. Details on resizing are deocumented here: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/recognize-expanded-volume-linux.html)
+* login to each node and run ```sudo growpart /dev/nvme0n1 1 && sudo xfs_growfs -d /```
+(these commands might change depending on the actual disk device and/or the filesystem in use. Details on resizing are deocumented here: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/recognize-expanded-volume-linux.html)
   
   
 
