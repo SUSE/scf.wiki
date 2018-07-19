@@ -8,7 +8,16 @@ Once you have a running cluster, and you can do `kubectl get nodes` and you can 
 
 ## Disk space
 
-Usually EC2 nodes come with 20GB of disk space. This is insufficient foer a cap deployment. Make sure you increase the disk space per node after creating the kubernetes cluster.
+Usually EC2 nodes come with 20GB of disk space. This is insufficient foer a cap deployment. Make sure you increase the disk space per node after creating the kubernetes cluster:
+
+* go to Services -> EC2
+* select Volumes
+* increase the size for all volumes attached to your nodes from 20GB to a larger size (at least 60GB)
+* login to each node and run (these commands might change depending on the actual disk device and/or the filesystem in use. Details on resizing are deocumented here: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/recognize-expanded-volume-linux.html)
+  ```sudo growpart /dev/nvme0n1 1
+  sudo xfs_growfs -d /```
+  
+  
 
 
 ## The Helm CLI and tiller
