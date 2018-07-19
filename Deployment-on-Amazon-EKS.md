@@ -6,6 +6,11 @@ You will need to follow the guide [here](https://docs.aws.amazon.com/eks/latest/
 
 Once you have a running cluster, and you can do `kubectl get nodes` and you can see `Ready` nodes, please continue.
 
+## Disk space
+
+Usually EC2 nodes come with 20GB of disk space. This is insufficient foer a cap deployment. Make sure you increase the disk space per node after creating the kubernetes cluster.
+
+
 ## The Helm CLI and tiller
 
 Use this version of helm (or newer): `https://storage.googleapis.com/kubernetes-helm/helm-v2.9.0-rc4-linux-amd64.tar.gz`
