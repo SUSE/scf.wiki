@@ -6,6 +6,10 @@ You will need to follow the guide [here](https://docs.aws.amazon.com/eks/latest/
 
 Once you have a running cluster, and you can do `kubectl get nodes` and you can see `Ready` nodes, please continue.
 
+### See also
+
+ - [IAM Requirements for EKS](/SUSE/scf/wiki/IAM-Requirements-for-EKS)
+
 ## Disk space
 
 Usually EC2 nodes come with 20GB of disk space. This is insufficient for a cap deployment. Make sure you increase the disk space for each node after creating the kubernetes cluster:
