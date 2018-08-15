@@ -121,10 +121,17 @@ Also note the public IP address. You'll need it for the `DOMAIN` of the cluster.
 You'll deploy CAP using the usual procedure described [here](https://github.com/SUSE/scf/wiki/How-to-Install-SCF).
 Make the following changes in your `values.yaml`:
 
-- use `overlay-xfs` for `env.GARDEN_ROOTFS_DRIVER`
-- use `""` for `env.GARDEN_APPARMOR_PROFILE`
-- the following roles need to have *ALL* capabilities: cc_uploader, nats, routing_api, diego_locket, diego_access, diego_brain, diego_api.
-- set `kube.storage_class.persistent` and `kube.storage_class.shared` to `gp2`
+   - use `overlay-xfs` for `env.GARDEN_ROOTFS_DRIVER`
+   - use `""` for `env.GARDEN_APPARMOR_PROFILE`
+   - the following roles need to have *ALL* capabilities:
+      - cc_uploader
+      - diego_locket
+      - diego_access
+      - diego_brain
+      - diego_api
+      - nats
+      - routing_api
+   - set `kube.storage_class.persistent` and `kube.storage_class.shared` to `gp2`
 
 Example `values.yaml`:
 
