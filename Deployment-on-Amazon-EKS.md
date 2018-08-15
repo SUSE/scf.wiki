@@ -14,18 +14,21 @@ Once you have a running cluster, and you can do `kubectl get nodes` and you can 
 
 Usually EC2 nodes come with 20GB of disk space. This is insufficient for a cap deployment. Make sure you increase the disk space for each node after creating the kubernetes cluster:
 
-* go to Services -> EC2
-* select Security Groups
-* Click on the Node Security Group for your nodes
-* click Actions -> Edit inbound rules
-* click Add Rule
-* choose "SSH" in the Type column and "Anywhere" in the Source column
-* click "Save"
-* go to Services -> EC2
-* select Volumes
-* increase the size for all volumes attached to your nodes from 20GB to a larger size (at least 60GB)
-* login to each node and run ```sudo growpart /dev/nvme0n1 1 && sudo xfs_growfs -d /```<br>
-(these commands might change depending on the actual disk device and/or the filesystem in use. Details on resizing are deocumented here: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/recognize-expanded-volume-linux.html)
+   * Enable SSH to the nodes
+      * go to Services -> EC2
+      * select Security Groups
+      * Click on the Node Security Group for your nodes
+      * click Actions -> Edit inbound rules
+      * click Add Rule
+      * choose "SSH" in the Type column and "Anywhere" in the Source column
+      * click "Save"
+   * Grow the volumes in AWS
+      * go to Services -> EC2
+      * select Volumes
+      * increase the size for all volumes attached to your nodes from 20GB to a larger size (at least 60GB)
+   * Make the growth available to the actual filesystems
+      * login to each node and run ```sudo growpart /dev/nvme0n1 1 && sudo xfs_growfs -d /```<br>
+(these commands might change depending on the actual disk device and/or the filesystem in use. Details on resizing are documented here: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/recognize-expanded-volume-linux.html)
   
   
 
