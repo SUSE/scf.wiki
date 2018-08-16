@@ -5,7 +5,7 @@ You will need to follow the guide [here](https://docs.aws.amazon.com/eks/latest/
 > Make sure to use node instance sizes that are at least a `t2.large`. Anything smaller won't fit a diego cell properly.
 
 Once you have a running cluster, and you can do `kubectl get nodes` and you can see `Ready` nodes, please continue.
-## Delete EKS cluster after use
+
 ### See also
 
  - [IAM Requirements for EKS](/SUSE/scf/wiki/IAM-Requirements-for-EKS)
@@ -195,3 +195,5 @@ secrets:
     # Password for SCF to authenticate with UAA
     UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
 ```
+
+## Delete EKS cluster after use
