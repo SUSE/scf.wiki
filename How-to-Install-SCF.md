@@ -439,13 +439,13 @@ You can confirm this by looking at the logs inside the container. The logs will 
 
 * Basic operation of the deployed SCF can be verified by running the CF smoke tests.
 
-  To invoke the tests, you must first modify the `kube/cf/bosh-task/smoke-tests.yml`'s `DOMAIN` parameter to match your config.
+  To invoke the tests, you must first modify the `kube/cf/bosh-task/smoke-tests.yaml`'s `DOMAIN` parameter to match your config.
 
   Then run the command
    ```
    kubectl create \
       --namespace=scf \
-      --filename="kube/cf/bosh-task/smoke-tests.yml"
+      --filename="kube/cf/bosh-task/smoke-tests.yaml"
 
    # Wait for completion
    kubectl logs --follow --namespace=scf smoke-tests
