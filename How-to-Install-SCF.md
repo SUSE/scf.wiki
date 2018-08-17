@@ -236,7 +236,7 @@ The [previous section](#helm-installation) gave a reference to the Helm document
 
     ```
     helm install helm/uaa \
-        --namespace uaa-opensuse \
+        --namespace uaa \
         --values scf-config-values.yaml \
         --name uaa
     ```
