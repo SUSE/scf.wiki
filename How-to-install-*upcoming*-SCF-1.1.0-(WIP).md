@@ -1,1 +1,0 @@
-Please visit the [renamed page for the 1.1.x install instructions](https://github.com/SUSE/scf/wiki/How-to-Install-SCF)
