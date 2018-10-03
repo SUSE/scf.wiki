@@ -244,7 +244,7 @@ The [previous section](#helm-installation) gave a reference to the Helm document
 * With UAA deployed and running, get the `internal-ca-cert` for talking to the UAA
 
     ```
-    SECRET=$(kubectl get pods --namespace uaa -o jsonpath='{.items[?(.metadata.name=="uaa-0")].spec.containers[*].env[?(.name=="INTERNAL_CA_CERT")].valueFrom.secretKeyRef.name}')
+    SECRET=$(kubectl get pods --namespace uaa -o jsonpath='{.items[?(.metadata.name=="uaa-0")].spec.containers[?(.name=="uaa")].env[?(.name=="INTERNAL_CA_CERT")].valueFrom.secretKeyRef.name}')
     CA_CERT="$(kubectl get secret $SECRET --namespace uaa -o jsonpath="{.data['internal-ca-cert']}" | base64 --decode -)"
 
     ```
