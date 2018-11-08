@@ -138,7 +138,7 @@ kubectl delete pods -l skiff-role-name=STATEFULSET_NAME --namespace NAMESPACE
 
 ### Downloading the archive
 
-Get the distribution archive from https://github.com/SUSE/scf/releases. Create a directory and extract the archive into it.
+Get the distribution archive from https://github.com/SUSE/scf/releases (the first link under Assets, not the `Source code`). Create a directory and extract the archive into it.
 
 ```bash
 wget  https://github.com/SUSE/scf/releases/download/scf-X.Y.Z.linux-amd64.zip  # example url
