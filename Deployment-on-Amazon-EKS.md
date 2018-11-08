@@ -150,21 +150,21 @@ env:
     GARDEN_APPARMOR_PROFILE: ""
 sizing:
   cc_uploader:
-    capabilities: ["ALL"]
+    capabilities: ["SYS_RESOURCE"]
   nats:
-    capabilities: ["ALL"]
+    capabilities: ["SYS_RESOURCE"]
   routing_api:
-    capabilities: ["ALL"]
+    capabilities: ["SYS_RESOURCE"]
   router:
-    capabilities: ["ALL"]
-  diego_locket:
-    capabilities: ["ALL"]
+    capabilities: ["SYS_RESOURCE"]
+  diego_ssh:
+    capabilities: ["SYS_RESOURCE"]
   diego_access:
-    capabilities: ["ALL"]
+    capabilities: ["SYS_RESOURCE"]
   diego_brain:
-    capabilities: ["ALL"]
+    capabilities: ["SYS_RESOURCE"]
   diego_api:
-    capabilities: ["ALL"]
+    capabilities: ["SYS_RESOURCE"]
 kube:
     # The IP address assigned to the kube node pointed to by the domain.
     #### the external_ip setting changed to accept a list of IPs, and was
