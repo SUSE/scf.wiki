@@ -124,7 +124,6 @@ Make the following changes in your `values.yaml`:
    - the following roles need to have *SYS_RESOURCE* capabilities:
       - cc_uploader
       - diego_ssh
-      - diego_access
       - diego_brain
       - diego_api
       - nats
@@ -158,8 +157,6 @@ sizing:
   router:
     capabilities: ["SYS_RESOURCE"]
   diego_ssh:
-    capabilities: ["SYS_RESOURCE"]
-  diego_access:
     capabilities: ["SYS_RESOURCE"]
   diego_brain:
     capabilities: ["SYS_RESOURCE"]
