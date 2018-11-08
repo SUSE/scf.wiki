@@ -121,9 +121,9 @@ Make the following changes in your `values.yaml`:
 
    - use `overlay-xfs` for `env.GARDEN_ROOTFS_DRIVER`
    - use `""` for `env.GARDEN_APPARMOR_PROFILE`
-   - the following roles need to have *ALL* capabilities:
+   - the following roles need to have *SYS_RESOURCE* capabilities:
       - cc_uploader
-      - diego_locket
+      - diego_ssh
       - diego_access
       - diego_brain
       - diego_api
