@@ -1,4 +1,5 @@
 # Installation of Minikube
+This tutorial is based on the official documentation in conjunction with minikube setup.
 
 The latest version of minikube on the repo of SLES 12 does not work, so you better use OBS repo for vitualizazion.
 
