@@ -4,7 +4,7 @@
 - [Install helm](#install-helm)
 - [Install SCF and UAA](#install-scf-and-uaa)
     - [Install UAA](#install-uaa)
-    - [4. Install SCF](#4-install-scf)
+    - [Install SCF](#install-scf)
 
 ## Cluster creation
 
@@ -179,7 +179,7 @@ helm install suse/uaa \
 - Point `uaa.YOURDOMAIN.COM` and `*.uaa.YOURDOMAIN.COM` to this IP
 
 
-### 4. Install SCF
+### Install SCF
 
 - In your terminal, grab UAA's CA certificate:
 
