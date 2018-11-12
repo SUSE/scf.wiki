@@ -1,5 +1,5 @@
 # Installation of Minikube
-This tutorial is based on the official documentation in conjunction with minikube setup.
+This tutorial is based on the official documentation CAP in conjunction with minikube setup.
 
 The latest version of minikube on the repo of SLES 12 does not work, so you better use OBS repo for vitualizazion.
 
@@ -11,6 +11,10 @@ The latest version of minikube on the repo of SLES 12 does not work, so you bett
 ## Tumbleweed
 `zypper ar https://download.opensuse.org/repositories/Virtualization:/containers/openSUSE_Tumbleweed/Virtualization:containers.repo`
 `zypper in minikube`
+
+#Install Minikube
+
+`minikube start --cpus 2 --memory 18000 --vm-driver=kvm2`
 
 
 # Creating storage class
