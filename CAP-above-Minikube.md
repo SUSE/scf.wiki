@@ -12,7 +12,7 @@ The latest version of minikube on the repo of SLES 12 does not work, so you bett
 `zypper ar https://download.opensuse.org/repositories/Virtualization:/containers/openSUSE_Tumbleweed/Virtualization:containers.repo`
 `zypper in minikube`
 
-#Install Minikube
+# Install Minikube
 
 `minikube start --cpus 2 --memory 18000 --vm-driver=kvm2`
 
