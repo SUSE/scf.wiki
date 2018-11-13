@@ -53,7 +53,7 @@ kube:
     - VMIPADDRESS
     storage_class:
             # Make sure to change the value in here to whatever storage class you use
-            persistent: persistent
+            persistent: standard
     # The next line is needed for CaaSP 2, but should _not_ be there for CaaSP 1
     auth: rbac
 ```
