@@ -16,13 +16,6 @@ The latest version of minikube on the repo of SLES 12 does not work, so you bett
 
 `minikube start --cpus 2 --memory 18000 --vm-driver=kvm2`
 
-
-# Creating storage class
-
-```bash
-echo '{"kind":"StorageClass","apiVersion":"storage.k8s.io/v1","metadata":{"name":"persistent"},"provisioner":"k8s.io/minikube-hostpath"}' | kubectl create -f -
-```
-
 # Configuration
 
 Put the following configuration in `scf-config-values.yaml`, ensure to change all the places with `VMIPADDRESS` to the address of the VM:
