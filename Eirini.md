@@ -100,7 +100,6 @@
 
     ```
     CLUSTER_NAME="MYCLUSTER"
-    CLUSTER_ZONE="us-east4-c"
     CF_NAMESPACE="cf"
 
     EIRINI_REGISTRY=$(kubectl exec -n $CF_NAMESPACE eirini-0 -- bash -c 'echo -e "$EIRINI_REGISTRY_ADDRESS"')
