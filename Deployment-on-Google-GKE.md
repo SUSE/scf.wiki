@@ -138,13 +138,14 @@ kube:
     storage_class:
         # Make sure to change the value in here to whatever storage class you use
         persistent: "standard"
-    # The registry the images will be fetched from. The values below should work for
-    # a default installation from the suse registry.
-    registry:
-      hostname: "registry.suse.com"
-      username: ""
-      password: ""
-    organization: "cap"
+    # The registry the images will be fetched from. No values below should work for
+    # a default installation of opensuse based scf containers from dockerhub. If you
+    # are going to deploy sle based cap containers, comment out the next five lines.
+#    registry:
+#      hostname: "registry.suse.com"
+#      username: ""
+#      password: ""
+#    organization: "cap"
     auth: rbac
 secrets:
     # Password for user 'admin' in the cluster
