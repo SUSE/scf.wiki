@@ -97,10 +97,8 @@ EIRINI_REGISTRY=$(kubectl exec -n $CF_NAMESPACE eirini-0 -- bash -c 'echo -e "$E
 EIRINI_REGISTRY_CA_CERT=$(kubectl exec -n $CF_NAMESPACE api-0 -- bash -c 'echo -e "$INTERNAL_CA_CERT"')
 DOCKER_REGISTRY_PATH=/etc/docker/certs.d/${EIRINI_REGISTRY}
 
-gcloud compute instances list \
-  --filter="metadata.items.key['cluster-name']['value']='$CLUSTER_NAME'" \
-  --format=json | jq --raw-output '.[].name' | \
-  xargs -i{} gcloud compute ssh --zone $CLUSTER_ZONE {} -- \
+instance_names=$(gcloud compute instances list --filter=name~$CLUSTER_NAME --format json | jq --raw-output '.[].name')
+echo "$instance_names" | xargs -i{} gcloud compute ssh {} -- \
   "sudo mkdir -p ${DOCKER_REGISTRY_PATH}; echo '${EIRINI_REGISTRY_CA_CERT}' | sudo tee ${DOCKER_REGISTRY_PATH}/ca.crt > /dev/null;"
 ```
 
