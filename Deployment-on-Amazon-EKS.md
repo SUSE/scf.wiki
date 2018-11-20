@@ -173,8 +173,8 @@ kube:
         persistent: "gp2"
         shared: "gp2"
     # The registry the images will be fetched from. No values below should work for
-    # a default installation of opensuse based scf containers from dockerhub. If you are
-    # going to deploy sle based cap containers, comment out the next five lines.
+    # a default installation of opensuse based scf containers from dockerhub. If you
+    # are going to deploy sle based cap containers, comment out the next five lines.
 #    registry:
 #      hostname: "registry.suse.com"
 #      username: ""
