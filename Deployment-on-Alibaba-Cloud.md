@@ -113,15 +113,14 @@ kube:
     storage_class:
         persistent: "alicloud-disk-ssd"
         shared: "shared"
-
-    # The registry the images will be fetched from.
-    # The values below should work for
-    # a default installation from the SUSE registry.
-    registry:
-        hostname: "registry.suse.com"
-        username: ""
-        password: ""
-    organization: "cap"
+    # The registry the images will be fetched from. No values below should work for
+    # a default installation of opensuse based scf containers from dockerhub. If you
+    # are going to deploy sle based cap containers, comment out the next five lines.
+#    registry:
+#      hostname: "registry.suse.com"
+#      username: ""
+#      password: ""
+#    organization: "cap"
     auth: rbac
 
 sizing:
