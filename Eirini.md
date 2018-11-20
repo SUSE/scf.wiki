@@ -52,7 +52,8 @@
     ```
     helm upgrade --install uaa https://s3.amazonaws.com/cap-experiments/uaa-eirini.tgz \
         --namespace uaa \
-        --values values.yaml
+        --values values.yaml \
+        --wait
     ```
 
 - Wait for it to be ready
@@ -71,12 +72,13 @@ CA_CERT="$(kubectl get secret $SECRET --namespace uaa -o jsonpath="{.data['inter
 
 - Install SCF
 
-```
-helm upgrade --install cf https://s3.amazonaws.com/cap-experiments/scf-eirini.tgz \
-    --namespace cf \
-    --values values.yaml \
-    --set "secrets.UAA_CA_CERT=${CA_CERT}"
-```
+    ```
+    helm upgrade --install cf https://s3.amazonaws.com/cap-experiments/scf-eirini.tgz \
+        --namespace cf \
+        --values values.yaml \
+        --wait \
+        --set "secrets.UAA_CA_CERT=${CA_CERT}"
+    ```
 
 - Point your domain to the External IP addresses of the following kube services:
 
@@ -96,18 +98,18 @@ helm upgrade --install cf https://s3.amazonaws.com/cap-experiments/scf-eirini.tg
 
 - Trust the CA of our cluster by running the following script (it's needed so Kube can pull images from the Eirini registry). Make sure to set the first 3 vars.
 
-```
-CLUSTER_NAME="MYCLUSTER"
-CLUSTER_ZONE="us-east4-c"
-CF_NAMESPACE="cf"
+    ```
+    CLUSTER_NAME="MYCLUSTER"
+    CLUSTER_ZONE="us-east4-c"
+    CF_NAMESPACE="cf"
 
-EIRINI_REGISTRY=$(kubectl exec -n $CF_NAMESPACE eirini-0 -- bash -c 'echo -e "$EIRINI_REGISTRY_ADDRESS"')
-EIRINI_REGISTRY_CA_CERT=$(kubectl exec -n $CF_NAMESPACE api-0 -- bash -c 'echo -e "$INTERNAL_CA_CERT"')
-DOCKER_REGISTRY_PATH=/etc/docker/certs.d/${EIRINI_REGISTRY}
+    EIRINI_REGISTRY=$(kubectl exec -n $CF_NAMESPACE eirini-0 -- bash -c 'echo -e "$EIRINI_REGISTRY_ADDRESS"')
+    EIRINI_REGISTRY_CA_CERT=$(kubectl exec -n $CF_NAMESPACE api-0 -- bash -c 'echo -e "$INTERNAL_CA_CERT"')
+    DOCKER_REGISTRY_PATH=/etc/docker/certs.d/${EIRINI_REGISTRY}
 
-instance_names=$(gcloud compute instances list --filter=name~$CLUSTER_NAME --format json | jq --raw-output '.[].name')
-echo "$instance_names" | xargs -i{} gcloud compute ssh {} -- \
-  "sudo mkdir -p ${DOCKER_REGISTRY_PATH}; echo '${EIRINI_REGISTRY_CA_CERT}' | sudo tee ${DOCKER_REGISTRY_PATH}/ca.crt > /dev/null;"
-```
+    instance_names=$(gcloud compute instances list --filter=name~$CLUSTER_NAME --format json | jq --raw-output '.[].name')
+    echo "$instance_names" | xargs -i{} gcloud compute ssh {} -- \
+      "sudo mkdir -p ${DOCKER_REGISTRY_PATH}; echo '${EIRINI_REGISTRY_CA_CERT}' | sudo tee ${DOCKER_REGISTRY_PATH}/ca.crt > /dev/null;"
+    ```
 
 ### Push an app and enjoy!
