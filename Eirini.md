@@ -80,19 +80,19 @@ helm upgrade --install cf https://s3.amazonaws.com/cap-experiments/scf-eirini.tg
 
 - Point your domain to the External IP addresses of the following kube services:
 
-```
-*.YOURDOMAIN.COM        -> router-gorouter-public
-tcp.YOURDOMAIN.COM      -> tcp-router-tcp-router-public
-registry.YOURDOMAIN.COM -> eirini-opi-public
-```
+    ```
+    *.YOURDOMAIN.COM        -> router-gorouter-public
+    tcp.YOURDOMAIN.COM      -> tcp-router-tcp-router-public
+    registry.YOURDOMAIN.COM -> eirini-opi-public
+    ```
 
-To look up the external IPs:
+    To look up the external IPs:
 
-```
-kubectl get service -n cf router-gorouter-public
-kubectl get service -n cf tcp-router-tcp-router-public
-kubectl get service -n cf eirini-opi-public
-```
+    ```
+    kubectl get service -n cf router-gorouter-public
+    kubectl get service -n cf tcp-router-tcp-router-public
+    kubectl get service -n cf eirini-opi-public
+    ```
 
 - Trust the CA of our cluster by running the following script (it's needed so Kube can pull images from the Eirini registry). Make sure to set the first 3 vars.
 
