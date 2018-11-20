@@ -4,10 +4,10 @@
 First, you need to create a cluster that:
 
 - `REQUIRED:` does not contain "Alpha" features
-- `REQUIRED:` uses **Ubuntu** as the host OS
+- `REQUIRED:` uses **Ubuntu** as the host OS (`--image-type UBUNTU`)
 - `REQUIRED:` allows access to all Cloud APIs (for storage to work correctly)
 - `REQUIRED:` has at least 30 GB local storage / node
-- `REQUIRED:` has at least 3 nodes, each with 2 VCPUs and 7GB memory
+- `REQUIRED:` has at least 3 nodes, each with 2 VCPUs and 7GB memory (`--machine-type=n1-standard-2`)
 - `OPTIONAL:` has preemptible nodes (optional, but useful to keep costs low)
 
 
