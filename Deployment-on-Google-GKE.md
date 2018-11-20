@@ -17,6 +17,8 @@ First, make sure you've setup the cluster and that your `gcloud` CLI is configur
 
 In the commands below, make sure to replace `YOUR_CLUSTER_NAME` with the appropriate values.
 
+Note, on MacOS use `xargs -I {}`.
+
 ```shell
 export CLUSTER_NAME="YOUR_CLUSTER_NAME"
 
