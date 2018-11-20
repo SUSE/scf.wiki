@@ -172,13 +172,13 @@ kube:
         # Make sure to change the value in here to whatever storage class you use
         persistent: "gp2"
         shared: "gp2"
-    # The registry the images will be fetched from. The values below should work for
-    # a default installation from the suse registry.
-    registry:
-      hostname: "registry.suse.com"
-      username: ""
-      password: ""
-    organization: "cap"
+    # The registry the images will be fetched from. No values below should work for
+    # a default installation of opensuse based containers from dockerhub
+#    registry:
+#      hostname: "registry.suse.com"
+#      username: ""
+#      password: ""
+#    organization: "cap"
 #       hostname: "staging.registry.howdoi.website"
 #       username: "legituser"
 #       password: "" <- fill this out
