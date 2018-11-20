@@ -15,20 +15,21 @@ First, you need to create a cluster that:
 
 First, make sure you've setup the cluster and that your `gcloud` CLI is configured correctly.
 
-In the commands below, make sure to replace `YOUR_CLUSTER_NAME` and `YOUR_CLUSTERS_ZONE` with the appropriate values.
+In the commands below, make sure to replace `YOUR_CLUSTER_NAME` with the appropriate values.
 
 ```shell
 export CLUSTER_NAME="YOUR_CLUSTER_NAME"
-export CLUSTER_ZONE="YOUR_CLUSTERS_ZONE"
+
+instance_names=$(gcloud compute instances list --filter=name~$CLUSTER_NAME --format json | jq --raw-output '.[].name')
 
 # Update kernel command line
-gcloud compute instances list --filter="metadata.items.key['cluster-name']['value']='$CLUSTER_NAME'" --format=json | jq --raw-output '.[].name' | xargs -i{} gcloud compute ssh --zone $CLUSTER_ZONE {} -- "sudo sed -i 's/GRUB_CMDLINE_LINUX_DEFAULT=\"console=ttyS0 net.ifnames=0\"/GRUB_CMDLINE_LINUX_DEFAULT=\"console=ttyS0 net.ifnames=0 swapaccount=1\"/g' /etc/default/grub.d/50-cloudimg-settings.cfg"
+echo "$instance_names" | xargs -i{} gcloud compute ssh {} -- "sudo sed -i 's/GRUB_CMDLINE_LINUX_DEFAULT=\"console=ttyS0 net.ifnames=0\"/GRUB_CMDLINE_LINUX_DEFAULT=\"console=ttyS0 net.ifnames=0 swapaccount=1\"/g' /etc/default/grub.d/50-cloudimg-settings.cfg"
 
 # Update grub
-gcloud compute instances list --filter="metadata.items.key['cluster-name']['value']='$CLUSTER_NAME'" --format=json | jq --raw-output '.[].name' | xargs -i{} gcloud compute ssh --zone $CLUSTER_ZONE {} -- "sudo update-grub"
+echo "$instance_names" | xargs -i{} gcloud compute ssh {} -- "sudo update-grub"
 
 # Restart VMs
-gcloud compute instances list --filter="metadata.items.key['cluster-name']['value']='$CLUSTER_NAME'" --format=json | jq --raw-output '.[].name' | xargs -i{} gcloud compute instances reset --zone $CLUSTER_ZONE {}    
+echo "$instance_names" | xargs gcloud compute instances reset
 ```
 
 ## Get your kube config
