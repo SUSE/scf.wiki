@@ -86,6 +86,14 @@ tcp.YOURDOMAIN.COM      -> tcp-router-tcp-router-public
 registry.YOURDOMAIN.COM -> eirini-opi-public
 ```
 
+To look up the external IPs:
+
+```
+kubectl get service -n cf router-gorouter-public
+kubectl get service -n cf tcp-router-tcp-router-public
+kubectl get service -n cf eirini-opi-public
+```
+
 - Trust the CA of our cluster by running the following script (it's needed so Kube can pull images from the Eirini registry). Make sure to set the first 3 vars.
 
 ```
