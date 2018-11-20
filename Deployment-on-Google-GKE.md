@@ -75,7 +75,6 @@ helm init --service-account helm
 
 Create the following rules to allow ingress traffic to the cluster:
 
-
 - Action on match: `Allow`
 - IP ranges: `0.0.0.0/0`
 - Protocols and ports:
@@ -85,6 +84,15 @@ Create the following rules to allow ingress traffic to the cluster:
   - `tcp:2222`
   - `tcp:2793`
 
+For example:
+
+```
+gcloud compute firewall-rules create cfcontainers \
+  --description "https://github.com/SUSE/scf/wiki/Deployment-on-Google-GKE\#firewall-rules" \
+  --direction INGRESS \
+  --allow tcp:80,tcp:443,tcp:4443,tcp:2222,tcp:2793 \
+  --source-ranges=0.0.0.0/0
+```
 
 ## Determining your `kube.external_ips`
 
