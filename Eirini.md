@@ -50,10 +50,9 @@
 - Install it
 
     ```
-    helm install https://s3.amazonaws.com/cap-experiments/uaa-eirini.tgz \
+    helm upgrade --install uaa https://s3.amazonaws.com/cap-experiments/uaa-eirini.tgz \
         --namespace uaa \
-        --values values.yaml \
-        --name uaa
+        --values values.yaml
     ```
 
 - Wait for it to be ready
@@ -73,11 +72,10 @@ CA_CERT="$(kubectl get secret $SECRET --namespace uaa -o jsonpath="{.data['inter
 - Install SCF
 
 ```
-helm install https://s3.amazonaws.com/cap-experiments/scf-eirini.tgz \
+helm upgrade --install cf https://s3.amazonaws.com/cap-experiments/scf-eirini.tgz \
     --namespace cf \
     --values values.yaml \
     --set "secrets.UAA_CA_CERT=${CA_CERT}"
-    --name cf
 ```
 
 - Point your domain to the External IP addresses of the following kube services:
