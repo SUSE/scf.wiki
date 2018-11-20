@@ -76,7 +76,7 @@
     helm upgrade --install cf https://s3.amazonaws.com/cap-experiments/scf-eirini.tgz \
         --namespace cf \
         --values values.yaml \
-        --wait \
+        --wait --timeout 600 \
         --set "secrets.UAA_CA_CERT=${CA_CERT}"
     ```
 
