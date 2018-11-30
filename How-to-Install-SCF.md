@@ -56,7 +56,7 @@ The important part to know is *this script must be run on different machines*. A
 |node| Run this on the machine that's running the `kubelet` container |
 |kube| Run this on the machine that has access to the Kubernetes cluster via `kubectl` |
 
-_Note: In CaaSP run api on the kube-master, node on the kube-workers, and kube on your desktop/laptop that has kubectl installed and connected to CaaSP._
+_Note: In CaaSP run api on the kube-master, node on the kube-workers, and kube on your desktop/laptop that has kubectl installed and connected to CaaSP._ However, on EKS and AKS the readiness script can only be run on the worker nodes as EKS/AKS do not expose the master node.
 
 An example invocation that you might run on the machine running the `apiserver` container might be:
 
@@ -169,8 +169,7 @@ storage class you can use for scf run the command: `kubectl get storageclasses`.
 examples and is not to be used in production deployments (it's use is disabled in Kubernetes by default).
 
 Here we use the `hostpath` storage class for simplicity of setup. Note that
-the storageclass `apiVersion` used in the manifest should either be `storage.k8s.io/v1beta1` (for
-kubernetes 1.5.x) or `storage.k8s.io/v1` (for kubernetes 1.6.x)
+the storageclass `apiVersion` used in the manifest should be `storage.k8s.io/v1`
 
 Use kubectl to check your kubernetes server version:
 
@@ -178,13 +177,7 @@ Use kubectl to check your kubernetes server version:
 kubectl version --short | grep "Server Version"
 ```
 
-For kubernetes 1.5.x:
-
-```
-echo '{"kind":"StorageClass","apiVersion":"storage.k8s.io/v1beta1","metadata":{"name":"persistent"},"provisioner":"kubernetes.io/host-path"}' | kubectl create -f -
-```
-
-For kubernetes 1.6.x and 1.7.x:
+For kubernetes 1.6.x and above:
 
 ```
 echo '{"kind":"StorageClass","apiVersion":"storage.k8s.io/v1","metadata":{"name":"persistent"},"provisioner":"kubernetes.io/host-path"}' | kubectl create -f -
@@ -384,32 +377,44 @@ To deploy an HA version of SCF, amend the `values.yaml` file you're using with `
 
 ```yaml
 sizing:
-  api:
+  api_group:
+    count: 2
+  cc_clock:
+    count: 2
+  cc_uploader
+    count: 2
+  cc_worker
     count: 2
   cf_usb:
     count: 2
-  consul:
-    count: 1
   diego_api:
     count: 3
   diego_brain:
     count: 2
   diego_cell:
     count: 3
+  diego_ssh
+    count: 2
   doppler:
-    count: 1
+    count: 2
   etcd:
     count: 3
-  loggregator:
+  log_api:
     count: 2
-  mysql_proxy:
+  mysql:
     count: 2
   nats:
+    count: 2
+  nfs_broker
     count: 2
   router:
     count: 2
   routing_api:
     count: 2
+  syslog_scheduler:
+    count: 2
+  tcp_router:
+    count: 1
 ```
 The below role's HA pods will enter in `passive state` and won't show a ready state:
 * diego-api
