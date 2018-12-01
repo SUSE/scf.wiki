@@ -56,7 +56,7 @@ The important part to know is *this script must be run on different machines*. A
 |node| Run this on the machine that's running the `kubelet` container |
 |kube| Run this on the machine that has access to the Kubernetes cluster via `kubectl` |
 
-_Note: In CaaSP run api on the kube-master, node on the kube-workers, and kube on your desktop/laptop that has kubectl installed and connected to CaaSP._ However, on EKS and AKS the readiness script can only be run on the worker nodes as EKS/AKS do not expose the master node.
+_Note: In CaaSP run api on the kube-master, node on the kube-workers, and kube on your desktop/laptop that has kubectl installed and connected to CaaSP._ However, on EKS and AKS the readiness script can only be run on the worker nodes as (E/A)KS do not expose the master node.
 
 An example invocation that you might run on the machine running the `apiserver` container might be:
 
@@ -108,18 +108,18 @@ To install Helm see
 
 ### Known Issues
 
-#### Mixed case DOMAINs in values.yaml
+~~#### Mixed case DOMAINs in values.yaml~~
 
-Using something like this in the scf-config-values.yaml will results in an error:
+~~Using something like this in the scf-config-values.yaml will results in an error:~~
 
-```UAA_HOST: uaa.751LSjkQ.mydomain.com```
+~~```UAA_HOST: uaa.751LSjkQ.mydomain.com```~~
 
-error (when visiting https://uaa.751lsjkq.mydomain.com:2793/login):
+~~error (when visiting https://uaa.751lsjkq.mydomain.com:2793/login):~~
 
-```
-The subdomain does not map to a valid identity zone.
-```
-the reason is the way uaa matches hostnames internally and is should probably be considered a bug in UAA (https://github.com/cloudfoundry/uaa/issues/797).
+
+~~```The subdomain does not map to a valid identity zone.```~~
+
+~~the reason is the way uaa matches hostnames internally and is should probably be considered a bug in UAA~~ (https://github.com/cloudfoundry/uaa/issues/797). **This issue has been resolved and merged upstream.**
 
 #### Recovering a failed installation/upgrade
 
@@ -414,7 +414,7 @@ sizing:
   syslog_scheduler:
     count: 2
   tcp_router:
-    count: 1
+    count: 2
 ```
 The below role's HA pods will enter in `passive state` and won't show a ready state:
 * diego-api
@@ -426,7 +426,7 @@ You can confirm this by looking at the logs inside the container. The logs will 
 #### Known Issues
 
 - roles that cannot be scaled:
-  - `tcp-router` (no strategy for exposing ports correctly)
+  - ~~`tcp-router` (no strategy for exposing ports correctly)~~
   - `blobstore` (needs shared volume support and an active/passive configuration)
 - some roles follow an active/passive scaling model, meaning all pods
   except one (the active) will be shown as NOT READY by kubernetes; this is
