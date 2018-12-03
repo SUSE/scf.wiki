@@ -420,21 +420,21 @@ sizing:
   tcp_router:
     count: 2
 ```
-The below role's HA pods will enter in `passive state` and won't show a ready state:
-* diego-api
-* diego-brain
-* routing-api
+~~The below role's HA pods will enter in `passive state` and won't show a ready state:~~
+~~* diego-api~~
+~~* diego-brain~~
+~~* routing-api~~
 
-You can confirm this by looking at the logs inside the container. The logs will state `.consul-lock.acquiring-lock`.
+~~You can confirm this by looking at the logs inside the container. The logs will state `.consul-lock.acquiring-lock`.~~
 
 #### Known Issues
 
 - roles that cannot be scaled:
   - ~~`tcp-router` (no strategy for exposing ports correctly)~~
   - `blobstore` (needs shared volume support and an active/passive configuration)
-- some roles follow an active/passive scaling model, meaning all pods
+- ~~some roles follow an active/passive scaling model, meaning all pods
   except one (the active) will be shown as NOT READY by kubernetes; this is
-  appropriate and expected behavior:
+  appropriate and expected behavior:~~
 - the resources required to run an HA deployment are considerably higher; for
   example, running HA in the vagrant box requires at least 24GB memory, 8 VCPUs
   and fast storage
