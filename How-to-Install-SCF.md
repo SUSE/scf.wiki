@@ -25,6 +25,9 @@
 
 <!-- /TOC -->
 
+## Version
+Note these instructions are applicable to SCF 2.14.5. For previous release install instructions see the SCF install pages in the sidebar.
+
 ## Requirements for Kubernetes
 
 The various machines (`api`, `kube`, and `node`) of the kubernetes cluster must be configured in a particular way to support the execution of `SCF`. These requirements are, in general:
@@ -32,7 +35,7 @@ The various machines (`api`, `kube`, and `node`) of the kubernetes cluster must 
 * Kubernetes API versions 1.8+ (tested on 1.9)
 * Kernel parameters `swapaccount=1`
 * `docker info` must not show `aufs` as the storage driver.
-* `kube-dns` must be be running and be fully ready. See section [Kube DNS](#kube-dns).
+* `kube-dns` must be running and be fully ready. See section [Kube DNS](#kube-dns).
 * Either `ntp` or `systemd-timesyncd` must be installed and active.
 * The kubernetes cluster must have a storage class SCF can refer to.
   See section [Storage Classes](#storage-classes).
@@ -426,6 +429,23 @@ sizing:
 ~~* routing-api~~
 
 ~~You can confirm this by looking at the logs inside the container. The logs will state `.consul-lock.acquiring-lock`.~~
+
+You can also optionally enable the Application Autoscaler and Credhub features which are turned off by default. To do so amend the values in the values.yaml to include the following:
+
+```
+sizing:
+...
+autoscaler_api:
+    count: 2
+  autoscaler_metrics:
+    count: 2
+  autoscaler_postgres:
+    count: 1
+  credhub_user:
+    count: 1
+...
+```
+Note that credhub is considered an experimental feature on Azure AKS.
 
 #### Known Issues
 
