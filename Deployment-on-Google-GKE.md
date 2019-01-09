@@ -110,9 +110,9 @@ gcloud compute firewall-rules create cfcontainers \
 
 In your Compute Engine VM Instances list, find one of the nodes you've deployed.
 
-Find and note its Internal IP.
+Find and note its `Internal` IP.
 
-Also note the External IP address. You'll need it for the `DOMAIN` of the cluster.
+Also note the `External` IP address. You'll need it for the `DOMAIN` of the cluster.
 
 ## Install SCF and UAA
 
