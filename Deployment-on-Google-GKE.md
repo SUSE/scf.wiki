@@ -42,6 +42,7 @@ echo "$instance_names" | xargs gcloud compute instances reset
 > Before doing this, you may want to backup your current `~/.kube/config`.
 
 ```shell
+export CLUSTER_ZONE="YOUR_CLUSTER_ZONE"
 gcloud container clusters get-credentials --zone ${CLUSTER_ZONE:?required} ${CLUSTER_NAME:?required}
 ```
 
