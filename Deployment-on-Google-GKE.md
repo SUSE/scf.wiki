@@ -76,6 +76,10 @@ Then, create the service account and install helm:
 
 ```shell
 kubectl create -f gke-helm-sa.yaml
+
+#Install Helm
+https://docs.helm.sh/using_helm/#installing-helm
+
 helm init --service-account helm
 ```
 
