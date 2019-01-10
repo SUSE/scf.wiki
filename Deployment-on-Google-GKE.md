@@ -15,7 +15,7 @@ First, you need to create a cluster that:
 
 First, make sure you've setup the cluster and that your `gcloud` CLI is configured correctly.
 
-In the commands below, make sure to replace `YOUR_CLUSTER_NAME` with the appropriate values.
+In the commands below, make sure to replace `YOUR_CLUSTER_NAME` and `YOUR_CLUSTER_ZONE` with the appropriate values.
 
 Note, on MacOS use `xargs -I {}`.
 
