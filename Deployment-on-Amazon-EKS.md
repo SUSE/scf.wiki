@@ -1,3 +1,5 @@
+**Note this page is out-of-date. We need to provide instructions for automatically setting up an ELB by passing appropriate helm chart values, e.g., `services.loadbalanced:true` - detailed instructions to follow. **
+
 You will need to follow the guide [here](https://docs.aws.amazon.com/eks/latest/userguide/getting-started.html) to deploy a cluster with EKS.
 
 > Make sure to use node instance sizes that are at least a `t2.large`. Anything smaller won't fit a diego cell properly.
