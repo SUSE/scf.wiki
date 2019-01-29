@@ -1,5 +1,3 @@
-**Note this page is out-of-date. We need to provide instructions for automatically setting up an ELB by passing appropriate helm chart values, e.g., `services.loadbalanced:true` - detailed instructions to follow. **
-
 You will need to follow the guide [here](https://docs.aws.amazon.com/eks/latest/userguide/getting-started.html) to deploy a cluster with EKS.
 
 > Make sure to use node instance sizes that are at least a `t2.large`. Anything smaller won't fit a diego cell properly.
@@ -108,13 +106,30 @@ Custom TCP Rule|TCP|4443|0.0.0.0/0|CAP WSS|
 Custom TCP Rule|TCP|443|0.0.0.0/0|CAP HTTPS|
 Custom TCP Rule|TCP|20000-20009|0.0.0.0/0|CAP Brains|
 
-### Determining your `kube.external_ips`
+### Load Balancing
 
-In your EC2 VM List, find one of the EKS nodes you've deployed.
+Specify in `values.yaml` that deployment uses `LoadBalancer` services.
 
-Find its private IPs and note the one that's also used in its private DNS (which looks like `ip-<THE IP YOU'RE LOOKING FOR>.us-west-2.compute.internal`).
+```yaml
+services:
+  loadbalanced: true
+```
 
-Also note the public IP address. You'll need it for the `DOMAIN` of the cluster.
+After deploying UAA create two DNS A records for `uaa.domain` and `*.uaa.domain` pointing to the created load balancer.
+
+During Cloud Foundry deployment Helm creates 3 load balancer. Map DNS records to the load balancers this way:
+
+```
+*.cf.domain -> router-gorouter-public
+tcp.cf.domain -> tcp-router-tcp-router-public
+ssh.cf.domain -> diego-ssh-ssh-proxy-public
+```
+
+The same way create DNS record for the Stratos UI after deploying it.
+
+```
+console.cf.domain -> console-ui-ext
+```
 
 ### Deployment
 
@@ -165,11 +180,6 @@ sizing:
   diego_api:
     capabilities: ["SYS_RESOURCE"]
 kube:
-    # The IP address assigned to the kube node pointed to by the domain.
-    #### the external_ip setting changed to accept a list of IPs, and was
-    #### renamed to external_ips
-    external_ips:
-    - <PRIVATE IP ADDRESS OF THE NODE VM>
     storage_class:
         # Make sure to change the value in here to whatever storage class you use
         persistent: "gp2"
