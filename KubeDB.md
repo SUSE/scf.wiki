@@ -24,5 +24,6 @@
 
 ### Further investigations/action-items:
 1. Verifying KubeDB deployment using the service broker interface alongside `scf` and making it available to `cf api`
-2. Performing tests to ensure database provisioning using `KubeDB` in `cf`
-3. Checking if KubeDB can be managed using any other OSB compliant service-brokers
+2. Investigate if the `appscode/service-broker` can be deployed independently of the `ServiceCatalog`
+3. Performing tests to ensure database provisioning using `KubeDB` in `cf`
+4. Checking if KubeDB can be managed using any other OSB compliant service-brokers
