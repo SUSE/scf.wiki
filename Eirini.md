@@ -1,4 +1,6 @@
-# Experimental SCF Eirini on GKE (with load balancers)
+# *NOTE*: This is now out of date; please follow the [Eirini-release installation docs](https://github.com/cloudfoundry-incubator/eirini-release#installation) instead.
+
+## Experimental SCF Eirini on GKE (with load balancers)
 
 ### 1. Get a cluster and configure your `gcloud` and `kubectl` CLI, and make sure you have `jq` installed.
 
