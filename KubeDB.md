@@ -1,0 +1,28 @@
+### KubeDB:
+`KubeDB` can operate in following fashions to provision databases:
+
+1. Using CRDs directly:
+
+   [Here](https://kubedb.com/docs/0.10.0/setup/install/) are the instructions to install KubeDB operator using `helm`
+
+2. Using Service Broker interface:
+
+   As per the official [docs](https://github.com/appscode/service-broker/blob/master/docs/setup/install.md) KubeDB can be managed through the service broker shipped by [AppsCode](https://github.com/appscode/service-broker):
+  
+
+**Note:** The instructions have been verified by deploying KubeDB on EKS cluster using both approaches.
+
+### Advantages:
+1. Claims production readiness
+2. Support for Backup/Restore to various cloud stores, eg, S3, GCS, Azure etc
+3. Native integration with Prometheus for monitoring via CoreOS Prometheus Operator
+4. Apply deletion lock to avoid accidental deletion of database
+
+### Disadvantages
+1. Resource overhead on cluster (though actual resource estimation should be done)
+2. Added complexity of introducing ServiceCatalog for service broker
+
+### Further investigations/action-items:
+1. Verifying KubeDB deployment using the service broker interface alongside `scf` and making it available to `cf api`
+2. Performing tests to ensure database provisioning using `KubeDB` in `cf`
+3. Checking if KubeDB can be managed using any other OSB compliant service-brokers
