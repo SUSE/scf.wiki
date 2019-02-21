@@ -7,18 +7,18 @@
 
 2. Using Service Broker interface:
 
-   As per the official [docs](https://github.com/appscode/service-broker/blob/master/docs/setup/install.md) KubeDB can be managed through the service broker shipped by [AppsCode](https://github.com/appscode/service-broker):
+   As per the official [docs](https://github.com/appscode/service-broker/blob/master/docs/setup/install.md) KubeDB can be managed through the service broker shipped by [AppsCode](https://github.com/appscode/service-broker)
   
 **Note:** The instructions have been verified by deploying KubeDB on EKS cluster using both approaches.
 
-### Advantages:
+### Pros:
 1. Claims production readiness
 2. Support for Backup/Restore to various cloud stores, eg, S3, GCS, Azure etc
 3. Native integration with Prometheus for monitoring via CoreOS Prometheus Operator
 4. Apply deletion lock to avoid accidental deletion of database
 5. Active community and better support
 
-### Disadvantages
+### Cons:
 1. Resource overhead on the cluster (though actual resource estimation should be done)
 2. Added complexity of introducing ServiceCatalog for service broker
 
