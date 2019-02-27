@@ -12,11 +12,12 @@
 **Note:** The instructions have been verified by deploying KubeDB on EKS cluster using both approaches.
 
 ### Pros:
-1. Claims production readiness
-2. Support for Backup/Restore to various cloud stores, eg, S3, GCS, Azure etc
-3. Native integration with Prometheus for monitoring via CoreOS Prometheus Operator
-4. Apply deletion lock to avoid accidental deletion of database
-5. Active community and better support
+1. Create a database declaratively using `CRD` as opposed to deploying `helm` charts. 
+2. Claims production readiness
+3. Support for Backup/Restore to various cloud stores, eg, S3, GCS, Azure etc
+4. Native integration with Prometheus for monitoring via CoreOS Prometheus Operator
+5. Apply deletion lock to avoid accidental deletion of database
+6. Active community and better support
 
 ### Cons:
 1. Resource overhead on the cluster (though actual resource estimation should be done)
