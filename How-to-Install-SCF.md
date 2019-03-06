@@ -255,7 +255,7 @@ The [previous section](#helm-installation) gave a reference to the Helm document
 * With UAA deployed, use Helm to deploy SCF. This step uses the cert determined by the previous step.
 
     ```
-    helm install helm/cf \
+    helm install suse/cf \
         --namespace scf \
         --name scf \
         --values scf-config-values.yaml \
