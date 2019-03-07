@@ -145,15 +145,16 @@ env:
     # provide its host and port here. If you are using the UAA that comes
     # with the SCF distribution, simply use the two values below and
     # substitute the cf-dev.io for your DOMAIN used above.
-    UAA_HOST: uaa.<EXTERNAL IP OF A NODE VM>.nip.io
+-    UAA_HOST: uaa.<EXTERNAL IP OF A NODE VM>.nip.io
++    UAA_HOST: uaa.yourdomain.com
     UAA_PORT: 2793
     GARDEN_ROOTFS_DRIVER: overlay-xfs
 kube:
     # The IP address assigned to the kube node pointed to by the domain.
     #### the external_ip setting changed to accept a list of IPs, and was
     #### renamed to external_ips
-    external_ips:
-    - <INTERNAL IP ADDRESS OF THE NODE VM>
+-    external_ips:
+-    - <INTERNAL IP ADDRESS OF THE NODE VM>
     storage_class:
         # Make sure to change the value in here to whatever storage class you use
         persistent: "standard"
