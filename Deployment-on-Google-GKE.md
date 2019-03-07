@@ -41,7 +41,7 @@ echo "$instance_names" | xargs gcloud compute instances reset
 
 ## Get your kube config
 
-> Before doing this, you may want to backup your current `~/.kube/config`.
+> Before doing this, you may want to backup your current `~/.kube/config`. Alternatively, if you want to point to point this kube config to a separate location set the value of the env var `KUBECONFIG`.
 
 ```shell
 gcloud container clusters get-credentials --zone ${CLUSTER_ZONE:?required} ${CLUSTER_NAME:?required}
@@ -83,36 +83,40 @@ https://docs.helm.sh/using_helm/#installing-helm
 helm init --service-account helm
 ```
 
-## Firewall rules
+**Changing the firewall rules is not required when you are deploying with `services.loadbalanced:true` as the GKE kube LB integration will automatically open up the ports for the kube public services.**
 
-Create the following rules to allow ingress traffic to the cluster:
+~~## Firewall rules~~ 
 
-- Action on match: `Allow`
-- IP ranges: `0.0.0.0/0`
-- Protocols and ports:
-  - `tcp:80`
-  - `tcp:443`
-  - `tcp:4443`
-  - `tcp:2222`
-  - `tcp:2793`
+~~Create the following rules to allow ingress traffic to the cluster:~~
 
-For example:
+~~- Action on match: `Allow`~~
+~~- IP ranges: `0.0.0.0/0`~~
+~~- Protocols and ports:~~
+  ~~- `tcp:80`~~ 
+  ~~- `tcp:443`~~
+  ~~- `tcp:4443`~~
+  ~~- `tcp:2222`~~
+  ~~- `tcp:2793`~~
 
+~~For example:~~ 
+
+```diff
+- gcloud compute firewall-rules create cfcontainers \
+- --description "https://github.com/SUSE/scf/wiki/Deployment-on-Google-GKE\#firewall-rules" \
+- --direction INGRESS \
+- --allow tcp:80,tcp:443,tcp:4443,tcp:2222,tcp:2793 \
+- --source-ranges=0.0.0.0/0
 ```
-gcloud compute firewall-rules create cfcontainers \
-  --description "https://github.com/SUSE/scf/wiki/Deployment-on-Google-GKE\#firewall-rules" \
-  --direction INGRESS \
-  --allow tcp:80,tcp:443,tcp:4443,tcp:2222,tcp:2793 \
-  --source-ranges=0.0.0.0/0
-```
 
-## Determining your `kube.external_ips`
+**When you are deploying services of type `LoadBalancer` (i.e. `services.loadbalanced:true`) then there's no need to use external_ips.**
 
-In your Compute Engine VM Instances list, find one of the nodes you've deployed.
+~~## Determining your `kube.external_ips`~~
 
-Find and note its `Internal` IP.
+~~In your Compute Engine VM Instances list, find one of the nodes you've deployed.~~
 
-Also note the `External` IP address. You'll need it for the `DOMAIN` of the cluster.
+~~Find and note its `Internal` IP.~~
+
+~~Also note the `External` IP address. You'll need it for the `DOMAIN` of the cluster.~~
 
 ## Install SCF and UAA
 
@@ -161,4 +165,6 @@ secrets:
     CLUSTER_ADMIN_PASSWORD: changeme
     # Password for SCF to authenticate with UAA
     UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
+services:
+    loadbalanced: true
 ```
