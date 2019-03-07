@@ -117,22 +117,28 @@ helm init --service-account helm
 ~~Find and note its `Internal` IP.~~
 
 ~~Also note the `External` IP address. You'll need it for the `DOMAIN` of the cluster.~~
+ 
 
 ## Install SCF and UAA
 
 You'll deploy CAP using the usual procedure described [here](https://github.com/SUSE/scf/wiki/How-to-Install-SCF).
-Make the following changes in your `values.yaml`:
+Note that you'll need to set the value of the `DOMAIN` key to an FQDN when you are deploying UAA and SCF services with `services.loadbalanced` set to `true`.  
+
+You'll also need to create CNAME entries for the UAA and SCF service hostnames. 
+
+Make the following changes in your `values.yaml`
 
 - use `overlay-xfs` for `env.GARDEN_ROOTFS_DRIVER`
 - set `kube.storage_class.persistent` to `standard`
 
 Example `values.yaml`:
 
-```yaml
+```diff yaml
 env:
     # Domain for SCF. DNS for *.DOMAIN must point to a kube node's (not master)
     # external ip address.
-    DOMAIN: <EXTERNAL IP OF A NODE VM>.nip.io
+-    DOMAIN: <EXTERNAL IP OF A NODE VM>.nip.io
++    DOMAIN: yourdomain.com
     #### The UAA hostname is hardcoded to uaa.$DOMAIN, so shouldn't be
     #### specified when deploying
     # UAA host/port that SCF will talk to. If you have a custom UAA
@@ -168,3 +174,23 @@ secrets:
 services:
     loadbalanced: true
 ```
+
+Once UAA deployment is complete a UAA service would have been exposed on a load balancer public IP. The name of these services end in -public. In the following example the `uaa-uaa-public` service is exposed on ```35.197.11.229``` and port ```2793```.
+
+```kubectl get svc -n uaa```
+
+```NAME              TYPE           CLUSTER-IP      EXTERNAL-IP     PORT(S)```
+
+```uaa-uaa-public    LoadBalancer   10.23.254.105   35.197.11.229   2793:30206/TCP```
+
+Use the DNS service of your choice to set up DNS A records for the service from the previous step. Use the public load balancer IP associated with the service to create domain mappings:
+
+For the uaa service, map the following domains:
+
+uaa.DOMAIN
+Using the example values, an A record for ```uaa.yourdomain.com``` that points to ```35.197.11.229```
+
+*.uaa.DOMAIN
+Using the example values, an A record for ```*.uaa.yourdomain.com``` that points to ```35.197.11.229```
+
+ 
