@@ -172,8 +172,8 @@ secrets:
     CLUSTER_ADMIN_PASSWORD: changeme
     # Password for SCF to authenticate with UAA
     UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
-services:
-    loadbalanced: true
++services:
++    loadbalanced: true
 ```
 
 Once UAA deployment is complete a UAA service would have been exposed on a load balancer public IP. The name of these services end in -public. In the following example the `uaa-uaa-public` service is exposed on ```35.197.11.229``` and port ```2793```.
