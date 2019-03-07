@@ -119,7 +119,7 @@ helm init --service-account helm
 ~~Also note the `External` IP address. You'll need it for the `DOMAIN` of the cluster.~~
  
 
-## Install SCF and UAA
+## Install UAA and SCF
 
 You'll deploy CAP using the usual procedure described [here](https://github.com/SUSE/scf/wiki/How-to-Install-SCF).
 Note that you'll need to set the value of the `DOMAIN` key to an FQDN when you are deploying UAA and SCF services with `services.loadbalanced` set to `true`.  
@@ -193,4 +193,38 @@ Using the example values, an A record for ```uaa.yourdomain.com``` that points t
 *.uaa.DOMAIN
 Using the example values, an A record for ```*.uaa.yourdomain.com``` that points to ```35.197.11.229```
 
- 
+Before deploying scf, ensure the DNS records for the uaa domains have been set up as specified in the previous section. Next, pass your uaa secret and certificate to scf, then use Helm to deploy scf (see the public docs)
+
+Once the deployment completes, a number of public services will be setup using load balancers that have been configured with corresponding load balancing rules and probes as well as having the correct ports opened in the firewall settings.
+
+For example, the list of services that would be made available on public IPs would be similar to:
+
+```diego-ssh-ssh-proxy-public                  LoadBalancer   10.23.249.196   35.197.32.244   2222:31626/TCP```
+
+```router-gorouter-public                      LoadBalancer   10.23.248.85    35.197.18.22    80:31213/TCP,443:30823/TCP,4443:32200/TCP```
+
+```tcp-router-tcp-router-public                LoadBalancer   10.23.241.17    35.197.53.74    20000:30307/TCP,20001:30630/TCP,20002:32524/TCP,20003:32344/TCP,20004:31514/TCP,20005:30917/TCP,20006:31568/TCP,20007:30701/TCP,20008:31810/TCP```
+
+Use the DNS service of your choice to set up DNS A records for the services from the previous step. Use the public load balancer IP associated with the services to create domain mappings:
+
+For the gorouter service, map the following domains:
+
+DOMAIN
+Using the example values, an A record for yourdomain.com that points to ```35.197.18.22``` would be created.
+
+*.DOMAIN
+Using the example values, an A record for *.yourdomain.com that points to ```35.197.18.22``` would be created.
+
+For the diego-ssh service, map the following domain:
+
+ssh.DOMAIN
+Using the example values, an A record for ssh.yourdomain.com that points to ```35.197.32.244``` would be created.
+
+For the tcp-router service, map the following domain:
+
+tcp.DOMAIN
+Using the example values, an A record for tcp.yourdomain.com that points to ```35.197.53.74``` would be created.
+
+Your load balanced deployment of Cloud Application Platform on GKE is now complete. Verify you can access the API endpoint:
+
+```cf api --skip-ssl-validation https://api.yourdomain.com``` 
