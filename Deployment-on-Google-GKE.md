@@ -1,5 +1,3 @@
-## *** STILL IN TESTING ***
-
 ## IAM Roles
 
 Note that you need a GCP user account or a service account that needs the following roles:
@@ -8,8 +6,7 @@ Note that you need a GCP user account or a service account that needs the follow
 `compute.admin`
 `iam.serviceAccountUser`
 
-It may be possible to tighten the roles further but that would require creation of a custom role with exactly the permissions it needs from the union of the permissions these 3 roles have. 
-
+It may be possible to tighten this further but that would require creation of a custom role with exactly the permissions it needs from the union of the permissions these 3 roles have. 
 
 
 ## Cluster creation
