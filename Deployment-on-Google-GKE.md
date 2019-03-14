@@ -8,7 +8,9 @@ Note that you need a GCP user account or a service account that needs the follow
 `compute.admin`
 `roles/editor`
 
-It may be possible to tighten the roles further but that may require creation of a custom role with exactly the permissions it needs from the union of the permissions these 3 roles have.
+It may be possible to tighten the roles further but that may require creation of a custom role with exactly the permissions it needs from the union of the permissions these 3 roles have. Also note that even though the legacy role `editor` contains most of the permissions from `compute.admin` and `container.admin` roles it does **not** have the permissions to create `ClusterRole` or `ClusterRoleBinding` which are required for a successful CAP deployment and hence, an `editor` role is not sufficient on its own.
+
+
 
 ## Cluster creation
 First, you need to create a cluster that:
