@@ -33,11 +33,27 @@ nginx-ingress-controller   LoadBalancer   10.63.248.70   35.233.191.177   80:303
 
 * Now we can deploy UAA with its own set of Ingress rules. The routing rules are pre-defined in a separate `Ingress.template` definition in the chart's UAA templates directory but you'll need to specify certificate and key values for TLS connections to the Ingress controller - update the `tls.crt` and `tls.key` with the appropriate b64-encoded values of the server cert and the private key you'd like to use with the Ingress Controller. Note that the certificate you use must have the UAA-based Subject Alternative Names (SAN) mentioned above (if OTOH you choose to use one cert for both UAA and SCF then it must have all of the SANs listed above). 
 
-* Deploy UAA through helm as usual. It's useful to follow the Ingress Controller logs (`kubectl logs <IC-pod> -f`) as you deploy as you'll be able to spot any certificate related errors right away, e.g., if the certificate and/or key specified in the Ingress definition is invalid the Ingress Controller will fall back on using its own 'fake certificate' - if that happens, go back and fix the errors and redeploy UAA.
+* Make the following changes in the helm chart values yaml to trigger the creation of the Ingress objects
 
-* 
+```
+UAA_PORT: 443
+...
+services:
+  ingress:
+    class: "nginx"
+    backends:
+      uaa:
+        port: 2793
+```
+Note the port changes to make sure all communications to UAA are routed through the Ingress Controller and on to the appropriate UAA backend. 
 
-` 
+* Deploy UAA through helm as usual. It's useful to follow the Ingress Controller logs (`kubectl logs <IC-pod> -f`) as you deploy as you'll be able to spot any certificate related errors right away, e.g., if the certificate and/or key specified in the Ingress definition is invalid the Ingress Controller will fall back on using its own 'fake certificate' - if that happens, go back and fix the errors and redeploy UAA. 
+
+* Once all UAA pods are up and ready check UAA is working. 
+
+`curl --cacert <CA cert used to sign the Ingress Controller cert> https://uaa.yourodomain.com/well-known/openid-configuration' should return the expected token data without any certificate validation errors.
+
+ 
 
 
 
