@@ -33,7 +33,7 @@ export CLUSTER_NAME="YOUR_CLUSTER_NAME"
 
 export CLUSTER_ZONE="YOUR_CLUSTER_ZONE"
 
-instance_names=$(gcloud compute instances list --filter=name~${CLUSTER_NAME:?required} --format json | jq --raw-output '.[].name')
+instance_names=$(gcloud compute instances list --filter="metadata.items.cluster-name=${CLUSTER_NAME:?required}" --format='get(name)')
 
 # Set correct zone
 gcloud config set compute/zone ${CLUSTER_ZONE:?required}
