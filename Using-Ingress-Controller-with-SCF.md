@@ -51,7 +51,7 @@ Note the port changes to make sure all communications to UAA are routed through 
 
 * Once all UAA pods are up and ready check UAA is working. 
 
-`curl --cacert <CA cert used to sign the Ingress Controller cert> https://uaa.yourodomain.com/well-known/openid-configuration' should return the expected token data without any certificate validation errors.
+`curl --cacert <CA cert used to sign the Ingress Controller cert> https://uaa.yourodomain.com/well-known/openid-configuration` should return the expected token data without any certificate validation errors.
 
  
 
