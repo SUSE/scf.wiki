@@ -92,48 +92,11 @@ https://docs.helm.sh/using_helm/#installing-helm
 helm init --service-account helm
 ```
 
-**Changing the firewall rules is not required when you are deploying with `services.loadbalanced:true` as the GKE kube LB integration will automatically open up the ports for the kube public services.**
-
-~~## Firewall rules~~ 
-
-~~Create the following rules to allow ingress traffic to the cluster:~~
-
-~~- Action on match: `Allow`~~
-~~- IP ranges: `0.0.0.0/0`~~
-~~- Protocols and ports:~~
-  ~~- `tcp:80`~~ 
-  ~~- `tcp:443`~~
-  ~~- `tcp:4443`~~
-  ~~- `tcp:2222`~~
-  ~~- `tcp:2793`~~
-
-~~For example:~~ 
-
-```diff
-- gcloud compute firewall-rules create cfcontainers \
-- --description "https://github.com/SUSE/scf/wiki/Deployment-on-Google-GKE\#firewall-rules" \
-- --direction INGRESS \
-- --allow tcp:80,tcp:443,tcp:4443,tcp:2222,tcp:2793 \
-- --source-ranges=0.0.0.0/0
-```
-
-**When you are deploying services of type `LoadBalancer` (i.e. `services.loadbalanced:true`) then there's no need to use external_ips.**
-
-~~## Determining your `kube.external_ips`~~
-
-~~In your Compute Engine VM Instances list, find one of the nodes you've deployed.~~
-
-~~Find and note its `Internal` IP.~~
-
-~~Also note the `External` IP address. You'll need it for the `DOMAIN` of the cluster.~~
- 
 
 ## Install UAA and SCF
 
 You'll deploy CAP using the usual procedure described [here](https://github.com/SUSE/scf/wiki/How-to-Install-SCF).
 Note that you'll need to set the value of the `DOMAIN` key to an FQDN when you are deploying UAA and SCF services with `services.loadbalanced` set to `true`.  
-
-You'll also need to create CNAME entries for the UAA and SCF service hostnames. 
 
 Make the following changes in your `values.yaml`
 
@@ -146,24 +109,20 @@ Example `values.yaml`:
 env:
     # Domain for SCF. DNS for *.DOMAIN must point to a kube node's (not master)
     # external ip address.
--    DOMAIN: <EXTERNAL IP OF A NODE VM>.nip.io
-+    DOMAIN: yourdomain.com
+    DOMAIN: yourdomain.com
     #### The UAA hostname is hardcoded to uaa.$DOMAIN, so shouldn't be
     #### specified when deploying
     # UAA host/port that SCF will talk to. If you have a custom UAA
     # provide its host and port here. If you are using the UAA that comes
     # with the SCF distribution, simply use the two values below and
     # substitute the cf-dev.io for your DOMAIN used above.
--    UAA_HOST: uaa.<EXTERNAL IP OF A NODE VM>.nip.io
-+    UAA_HOST: uaa.yourdomain.com
+    UAA_HOST: uaa.yourdomain.com
     UAA_PORT: 2793
     GARDEN_ROOTFS_DRIVER: overlay-xfs
 kube:
     # The IP address assigned to the kube node pointed to by the domain.
     #### the external_ip setting changed to accept a list of IPs, and was
     #### renamed to external_ips
--    external_ips:
--    - <INTERNAL IP ADDRESS OF THE NODE VM>
     storage_class:
         # Make sure to change the value in here to whatever storage class you use
         persistent: "standard"
@@ -181,8 +140,8 @@ secrets:
     CLUSTER_ADMIN_PASSWORD: changeme
     # Password for SCF to authenticate with UAA
     UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
-+services:
-+    loadbalanced: true
+services:
+    loadbalanced: true
 ```
 
 Once UAA deployment is complete a UAA service would have been exposed on a load balancer public IP. The name of these services end in -public. In the following example the `uaa-uaa-public` service is exposed on ```35.197.11.229``` and port ```2793```.
