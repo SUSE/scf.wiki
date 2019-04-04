@@ -1,5 +1,3 @@
-# SCF on kind
-
 This is a guide on how to run scf on [`kind`](https://github.com/kubernetes-sigs/kind).
 
 Kind runs Kubernetes components as docker containers inside a docker container. Your whole cluster will live inside one container. It supports multiple nodes but all processes will be local process on your host system.
