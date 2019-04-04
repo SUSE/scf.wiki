@@ -5,7 +5,7 @@ a new feature or development. In those cases you need a localy kubernetes cluste
 that you can quickly spin up. This page has instructions on how to setup SCF on
 various local kubernetes clusters.
 
-- [kind](scf-on-kind.md) (https://github.com/kubernetes-sigs/kind)
+- [kind](Scf-on-kind.md) (https://github.com/kubernetes-sigs/kind)
 - Microk8s [TODO] (https://microk8s.io/)
 - k3s.io [TODO]
 - kubeadm-dind-cluster [TODO] (https://github.com/kubernetes-sigs/kubeadm-dind-cluster)
