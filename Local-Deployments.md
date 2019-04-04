@@ -4,7 +4,7 @@ that you can quickly spin up. This page has instructions on how to setup SCF on
 various local kubernetes clusters.
 
 - [kind](scf-on-kind) (https://github.com/kubernetes-sigs/kind)
-- Microk8s [TODO] (https://microk8s.io/)
+- [microk8s](scf-on-microk8s) (https://microk8s.io/)
 - k3s.io [TODO]
 - kubeadm-dind-cluster [TODO] (https://github.com/kubernetes-sigs/kubeadm-dind-cluster)
 - Minikube [TODO] (https://kubernetes.io/docs/setup/minikube/)
