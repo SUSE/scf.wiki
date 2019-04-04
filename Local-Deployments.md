@@ -1,4 +1,4 @@
-## Local deployments of scf
+# Local deployments of scf
 
 In some cases you want to run scf locally. This might be a demo, just trying out
 a new feature or development. In those cases you need a localy kubernetes cluster
