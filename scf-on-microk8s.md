@@ -69,6 +69,16 @@ resolv.conf file be inherited in side the pods:
 echo '--resolv-conf=""' | sudo tee -a /var/snap/microk8s/current/args/kubelet
 ```
 
+## Fix helm install
+
+Install helm (later step) won't work because of this: https://github.com/helm/helm/issues/1455#issuecomment-257352027
+To fix it you need this: https://github.com/kubernetes/kubernetes/issues/22770#issuecomment-266215007
+Apply the fix:
+
+```
+echo '--kubelet-preferred-address-types=InternalIP,Hostname,ExternalIP' | sudo tee -a /var/snap/microk8s/current/args/kube-apiserver
+```
+
 ## Restart microk8s
 
 To apply the previous changes you need to restart microk8s:
@@ -128,8 +138,6 @@ Follow the instructions here to install helm:
 https://helm.sh/docs/using_helm/#initialize-helm-and-install-tiller
 
 Deploy tiller:
-
-# TODO: Doesn't work because of this: https://github.com/helm/helm/issues/1455#issuecomment-257352027
 
 ```
 helm init --upgrade
