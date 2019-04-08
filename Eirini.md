@@ -1,116 +1,104 @@
-# *NOTE*: This is now out of date; please follow the [Eirini-release installation docs](https://github.com/cloudfoundry-incubator/eirini-release#installation) instead.
+## Experimental SCF Installation With Eirini Enabled
 
-## Experimental SCF Eirini on GKE (with load balancers)
+---
+**IMPORTANT:** There are some cloud specific settings for [Azure Kubernetes Cluster](https://www.suse.com/documentation/cloud-application-platform-1/book_cap_guides/data/cha_cap_depl-azure.html) and [Amazon Kubernetes Cluster](https://www.suse.com/documentation/cloud-application-platform-1/book_cap_guides/data/cha_cap_eks.html), we strongly recommend to read them first.
+---
 
-### 1. Get a cluster and configure your `gcloud` and `kubectl` CLI, and make sure you have `jq` installed.
+## General Considerations
 
-### 2. Install `helm`. Keep in mind that RBAC is a thing, and [init with an appropriate service account](https://github.com/helm/helm/blob/master/docs/rbac.md#tiller-and-role-based-access-control).
+* ``eirini`` namespace should be available in kubernetes before deploying scf
+* ``cf ssh`` to apps doesn't work (yet, but it's possible to ssh via kubectl into the apps pods)
+* Restarting a cluster might cause losing of your apps logs
+* Heapster needs to be installed (in some cases manually, e.g. AWS): is required to display apps metrics (CPU/RAM/DISK usage)
+* Air gapped environments or usage of manual certificates are not supported with Eirini
 
-### 3. Install UAA.
+### scf-config-values
 
-- Write a `values.yaml` file that looks like this:
+To enable Eirini, we need to disable Diego, and enable Eirini explictly in the `scf-config-values.yaml` file:
+
+```yaml
+env:
+  ENABLE_EIRINI: true
+[...]
+sizing:
+  diego_api:
+    count: 0
+  diego_brain:
+    count: 0
+  diego_cell:
+    count: 0
+  diego_ssh:
+    count: 0
+  eirini:
+    count: 1
+```
+
+**Note** The relevant parts that are enabling Eirini are the sizing, and the ```env.ENABLE_EIRINI=true```. We need to set the sizing of Diego to 0 to disable it completely.
+
+### Deploying SCF
+
+```bash
+$> kubectl create -f - <<< '{"kind": "Namespace","apiVersion": "v1","metadata": {"name": "eirini","labels": {"name": "eirini"}}}' # create eirini namespace
+
+$> helm repo add suse https://kubernetes-charts.suse.com/
+
+$> helm repo update
+
+$> helm install suse/uaa --name susecf-uaa --namespace uaa --values scf-config-values.yaml
+
+$> watch -c "kubectl get pods --namespace uaa" # wait for uaa to come up
+
+$> SECRET=$(kubectl get pods --namespace uaa \
+-o jsonpath='{.items[?(.metadata.name=="uaa-0")].spec.containers[?(.name=="uaa")].env[?(.name=="INTERNAL_CA_CERT")].valueFrom.secretKeyRef.name}')
+
+$> CA_CERT="$(kubectl get secret $SECRET --namespace uaa \
+-o jsonpath="{.data['internal-ca-cert']}" | base64 --decode -)" && echo $CA_CERT
+
+$> helm install suse/cf --name susecf-scf --namespace scf --values scf-config-values.yaml --set "secrets.UAA_CA_CERT=${CA_CERT}"
+
+$> watch -c "kubectl get pods --namespace scf" # wait for scf to come up
+
+```
+
+**Note:** Some pods will go not go into ready state when DNS has not been set up. DNS setup can be done in paralell.
+
+### DNS Setup
+
+To setup the dns you need to get all active loadbalancers using `kubectl get services --all-namespaces|grep public`
+Set the DNS according to the following table:
+
+Entry                         | Service                 | Type  | Comment
+------------------------------|-------------------------|-------|------------------
+example.domain.tld            | router-gorouter-public  | A     | Use IP of LB
+*.example.domain.tld          | router-gorouter-public  | A     | Use IP of LB
+tcp.example.domain.tld        | tcp-router-public       | CNAME |
+uaa.example.domain.tld        | uaa-public              | CNAME |
+*.uaa.example.domain.tld      | uaa-public              | CNAME |
 
 
-    ```yaml
-    env:
-      DOMAIN: YOURDOMAIN.COM
-      EIRINI_REGISTRY_ADDRESS: registry.YOURDOMAIN.COM:5800
-      UAA_HOST: uaa.YOURDOMAIN.COM
-      UAA_PORT: 2793
-      EIRINI_KUBE_CONFIG: 'JSON OF YOUR KUBECONFIG'
+### Installing Heapster
 
-    secrets:
-      CLUSTER_ADMIN_PASSWORD: changeme
-      UAA_ADMIN_CLIENT_SECRET: uaa-admin-client-secret
+---
+**Important:** Heapster is deprecated and has been archived/retired upstream (see https://github.com/kubernetes-retired/heapster for details). It is going to be replaced by metrics server (https://github.com/kubernetes-incubator/metrics-server) which is not working with eirini (yet).
 
-    services:
-      loadbalanced: true
+---
+Depending on your cluster configuration, you might need to deploy Heapster if not already present.
+You can install the latest stable Heapster via helm:
 
-    kube:
-      storage_class:
-        persistent: "standard"
-        shared: "standard"
+```bash
+$> helm install --name heapster --namespace kube-system stable/heapster
+```
 
-    sizing:
-      cc_uploader:
-        capabilities: ["ALL"]
-      nats:
-        capabilities: ["ALL"]
-      routing_api:
-        capabilities: ["ALL"]
-      router:
-        capabilities: ["ALL"]
-      locket:
-        capabilities: ["ALL"]
-    ```
+And then you need to apply rbac and controller configurations:
 
-  > To get a JSON of your kube config, you can run:
-  > ```
-  > kubectl config view --flatten -o json | jq . -c -M
-  > ```
+```bash
+$> kubectl apply --filename https://raw.githubusercontent.com/kubernetes/heapster/master/deploy/kube-config/rbac/heapster-rbac.yaml
+```
 
-- Install it
+```bash
+$> kubectl apply --filename https://raw.githubusercontent.com/kubernetes/heapster/master/deploy/kube-config/standalone/heapster-controller.yaml
+```
 
-    ```
-    helm upgrade --install uaa https://s3.amazonaws.com/cap-experiments/uaa-eirini.tgz \
-        --namespace uaa \
-        --values values.yaml \
-        --wait
-    ```
+See also the [official heapster docs](https://github.com/helm/charts/tree/master/stable/heapster#quickstart) for reference
 
-- Wait for it to be ready
-- Use `kubectl get service -n uaa uaa-uaa-public` to find the public IP of the load balancer
-- Point `uaa.YOURDOMAIN.COM` and `*.uaa.YOURDOMAIN.COM` to this IP
-
-### 4. Install SCF.
-
-- In your terminal, grab UAA's CA certificate:
-
-    ```
-    SECRET=$(kubectl get pods --namespace uaa -o jsonpath='{.items[?(.metadata.name=="uaa-0")].spec.containers[?(.name=="uaa")].env[?(.name=="INTERNAL_CA_CERT")].valueFrom.secretKeyRef.name}')
-
-    CA_CERT="$(kubectl get secret $SECRET --namespace uaa -o jsonpath="{.data['internal-ca-cert']}" | base64 --decode -)"
-    ```
-
-- Install SCF
-
-    ```
-    helm upgrade --install cf https://s3.amazonaws.com/cap-experiments/scf-eirini.tgz \
-        --namespace cf \
-        --values values.yaml \
-        --wait --timeout 600 \
-        --set "secrets.UAA_CA_CERT=${CA_CERT}"
-    ```
-
-- Point your domain to the External IP addresses of the following kube services:
-
-    ```
-    *.YOURDOMAIN.COM        -> router-gorouter-public
-    tcp.YOURDOMAIN.COM      -> tcp-router-tcp-router-public
-    registry.YOURDOMAIN.COM -> eirini-opi-public
-    ```
-
-    To look up the external IPs:
-
-    ```
-    kubectl get service -n cf router-gorouter-public
-    kubectl get service -n cf tcp-router-tcp-router-public
-    kubectl get service -n cf eirini-opi-public
-    ```
-
-- Trust the CA of our cluster by running the following script (it's needed so Kube can pull images from the Eirini registry). Make sure to set the first 3 vars.
-
-    ```
-    CLUSTER_NAME="MYCLUSTER"
-    CF_NAMESPACE="cf"
-
-    EIRINI_REGISTRY=$(kubectl exec -n $CF_NAMESPACE eirini-0 -- bash -c 'echo -e "$EIRINI_REGISTRY_ADDRESS"')
-    EIRINI_REGISTRY_CA_CERT=$(kubectl exec -n $CF_NAMESPACE api-0 -- bash -c 'echo -e "$INTERNAL_CA_CERT"')
-    DOCKER_REGISTRY_PATH=/etc/docker/certs.d/${EIRINI_REGISTRY}
-
-    instance_names=$(gcloud compute instances list --filter=name~$CLUSTER_NAME --format json | jq --raw-output '.[].name')
-    echo "$instance_names" | xargs -i{} gcloud compute ssh {} -- \
-      "sudo mkdir -p ${DOCKER_REGISTRY_PATH}; echo '${EIRINI_REGISTRY_CA_CERT}' | sudo tee ${DOCKER_REGISTRY_PATH}/ca.crt > /dev/null;"
-    ```
-
-### Push an app and enjoy!
+**Note:** It will take a couple of minutes for the heapster metrics to be visible in the console or in `cf app <someapp>`.
