@@ -1,6 +1,6 @@
 # NGINX Ingress Controller
 
-**DEPRECATED** see https://github.com/GoogleCloudPlatform/gcp-service-broker
+**DEPRECATED** see [Using Ingress Controller with SCF](https://github.com/SUSE/scf/wiki/Using-Ingress-Controller-with-SCF)
 
 ## Introduction
 
