@@ -1,5 +1,7 @@
 # NGINX Ingress Controller
 
+**DEPRECATED** see https://github.com/GoogleCloudPlatform/gcp-service-broker
+
 ## Introduction
 
 [NGINX Ingress Controller][1] is one of the Kubernetes supported ingress controllers. Ingress controller is a special type of controller in the sense that it processes Kubernetes resources (the `Ingress` resource) and also controls the HTTP and HTTPS traffic, load-balancing or proxying the requests to one or more backend servers.
