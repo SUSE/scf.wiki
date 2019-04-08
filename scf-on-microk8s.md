@@ -79,6 +79,16 @@ Apply the fix:
 echo '--kubelet-preferred-address-types=InternalIP,Hostname,ExternalIP' | sudo tee -a /var/snap/microk8s/current/args/kube-apiserver
 ```
 
+## Add SUSE registry to containerd configuration
+
+Edit the file `/var/snap/microk8s/current/args/containerd-template.toml` and search for the section `plugins.cri.registry.mirrors`. Add these 2 lines there:
+# TODO: Check if this is needed after fixing the registry issue
+
+```
+[plugins.cri.registry.mirrors."registry.suse.com"]
+  endpoint = ["https://registry.suse.com"]
+```
+
 ## Restart microk8s
 
 To apply the previous changes you need to restart microk8s:
@@ -151,52 +161,4 @@ watch helm version
 helm repo add suse https://kubernetes-charts.suse.com/
 helm install suse/uaa --name susecf-uaa --namespace uaa --values scf-config-values.yaml
 watch -c 'kubectl get pods --namespace uaa'
-```
-
-## Deploy SCF
-
-If the UAA pods are up and ready you can continue deploying scf:
-
-```
-SECRET=$(kubectl get pods --namespace uaa \
--o jsonpath='{.items[?(.metadata.name=="uaa-0")].spec.containers[?(.name=="uaa")].env[?(.name=="INTERNAL_CA_CERT")].valueFrom.secretKeyRef.name}')
-
-CA_CERT="$(kubectl get secret $SECRET --namespace uaa \
--o jsonpath="{.data['internal-ca-cert']}" | base64 --decode -)"
-
-helm install suse/cf --name susecf-scf --namespace scf \
---values scf-config-values.yaml \
---set "secrets.UAA_CA_CERT=${CA_CERT}"
-watch kubectl get pods -n scf
-```
-
-## Login to scf
-
-If all pods in the scf namespace are up and ready you can login to scf:
-
-```
-cf api --skip-ssl-validation https://api.${container_ip}.nip.io
-cf login -u admin -p password -o system
-cf create-space default
-cf target -s default
-```
-
-## Deploy 12factor app
-
-```
-git clone https://github.com/scf-samples/12factor.git
-cd 12factor
-cf push
-```
-
-Your app should be reachable on your browser:
-
-```
-xdg-open https://12factor.${container_ip}.nip.io
-```
-
-## Delete the cluster
-
-```
-./kind delete cluster --name=${cluster_name}
 ```
