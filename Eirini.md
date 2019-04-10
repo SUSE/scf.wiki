@@ -92,8 +92,9 @@ You can install the latest stable Heapster via helm:
 ```bash
 $> helm install --name heapster --namespace kube-system stable/heapster
 ```
+(in which case you will probably need to change `env.EIRINI_KUBE_HEAPSTER_ADDRESS` in your `scf-config-values.yaml` file to match the default port of heapster [which is 8082](https://github.com/helm/charts/tree/master/stable/heapster#configuration))
 
-And then you need to apply rbac and controller configurations:
+or you can deploy using the following 2 commands that take care of rbac as well (no additional configuration needed in the `scf-config-values.yaml` this way):
 
 ```bash
 $> kubectl apply --filename https://raw.githubusercontent.com/kubernetes/heapster/master/deploy/kube-config/rbac/heapster-rbac.yaml
