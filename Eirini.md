@@ -17,8 +17,8 @@
 To enable Eirini, we need to disable Diego, and enable Eirini explictly in the `scf-config-values.yaml` file:
 
 ```yaml
-env:
-  ENABLE_EIRINI: true
+enable:
+  eirini: true
 [...]
 sizing:
   diego_api:
