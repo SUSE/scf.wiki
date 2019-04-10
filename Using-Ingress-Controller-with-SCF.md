@@ -73,7 +73,8 @@ helm upgrade nginx-ingress stable/nginx-ingress \
   --set "tcp.20005=scf/tcp-router-tcp-router-public:20005" \
   --set "tcp.20006=scf/tcp-router-tcp-router-public:20006" \
   --set "tcp.20007=scf/tcp-router-tcp-router-public:20007" \
-  --set "tcp.20008=scf/tcp-router-tcp-router-public:20008"
+  --set "tcp.20008=scf/tcp-router-tcp-router-public:20008" \
+  --set "tcp.2222=scf/diego-ssh-ssh-proxy-public:2222"
 ``` 
 * Set up the SCF deployment to trust the CA certificate that signed the certificate on the Ingress Controller.
 
