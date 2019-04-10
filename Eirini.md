@@ -31,7 +31,11 @@ sizing:
     count: 0
   eirini:
     count: 1
+kube:
+  auth: rbac
 ```
+
+(You need `kube.auth: rbac` otherwise some components needed for Eirini will not be deployed correctly)
 
 **Note** The relevant parts that are enabling Eirini are the sizing, and the ```env.ENABLE_EIRINI=true```. We need to set the sizing of Diego to 0 to disable it completely.
 
