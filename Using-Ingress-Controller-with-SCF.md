@@ -64,15 +64,16 @@ It may be helpful to follow the Ingress Controller logs (`kubectl logs <IC-pod> 
 * Update the Ingress Controller to set up TCP forwarding (note this works only on the nginx Ingress Controller)
 
 ```
-helm upgrade nginx-ingress stable/nginx-ingress --set "tcp.20000=scf/tcp-router-tcp-router-public:20000" \
- --set "tcp.20001=scf/tcp-router-tcp-router-public:20001" \
- --set "tcp.20002=scf/tcp-router-tcp-router-public:20002" \
- --set "tcp.20003=scf/tcp-router-tcp-router-public:20003" \
- --set "tcp.20004=scf/tcp-router-tcp-router-public:20004" \
- --set "tcp.20005=scf/tcp-router-tcp-router-public:20005" \
- --set "tcp.20006=scf/tcp-router-tcp-router-public:20006" \
- --set "tcp.20007=scf/tcp-router-tcp-router-public:20007" \
- --set "tcp.20008=scf/tcp-router-tcp-router-public:20008"
+helm upgrade nginx-ingress stable/nginx-ingress \
+  --set "tcp.20000=scf/tcp-router-tcp-router-public:20000" \
+  --set "tcp.20001=scf/tcp-router-tcp-router-public:20001" \
+  --set "tcp.20002=scf/tcp-router-tcp-router-public:20002" \
+  --set "tcp.20003=scf/tcp-router-tcp-router-public:20003" \
+  --set "tcp.20004=scf/tcp-router-tcp-router-public:20004" \
+  --set "tcp.20005=scf/tcp-router-tcp-router-public:20005" \
+  --set "tcp.20006=scf/tcp-router-tcp-router-public:20006" \
+  --set "tcp.20007=scf/tcp-router-tcp-router-public:20007" \
+  --set "tcp.20008=scf/tcp-router-tcp-router-public:20008"
 ``` 
 * Set up the SCF deployment to trust the CA certificate that signed the certificate on the Ingress Controller.
 
