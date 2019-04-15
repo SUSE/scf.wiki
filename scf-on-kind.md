@@ -176,7 +176,7 @@ watch helm version
 If you are deploying with Diego:
 
 ```
-container_id=$(docker ps -f "name=kind-${cluster_name}-control-plane" -q)
+container_id=$(docker ps -f "name=${cluster_name}-control-plane" -q)
 container_ip=$(docker inspect $container_id | jq -r .[0].NetworkSettings.Networks.bridge.IPAddress)
 
 cat > scf-config-values.yaml <<EOF
