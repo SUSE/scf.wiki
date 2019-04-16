@@ -55,7 +55,7 @@ Note the port changes to make sure all communications to UAA are routed through 
 
 `helm install --namespace uaa <UAA chart location on the filesystem> --name <name> --values <values yaml>`
 
-It may be helpful to follow the Ingress Controller logs (`kubectl logs <IC-pod> -f`) as you deploy as you'll be able to spot any certificate related errors right away, e.g., if the certificate and/or key specified in the Ingress definition is invalid the Ingress Controller will fall back on using its own 'fake certificate' - if that happens, go back and fix the errors and redeploy UAA. 
+It may be helpful to follow the Ingress Controller logs (`kubectl logs <IC-pod> -f`) during deployment as you'll be able to spot any certificate related errors, e.g., if the certificate and/or key specified in the Ingress definition is invalid the Ingress Controller will fall back on using its own 'fake certificate'. If that happens,  fix the errors and redeploy UAA. 
 
 * Once all UAA pods are up and ready check UAA is working. 
 
