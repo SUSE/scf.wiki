@@ -31,8 +31,6 @@ nginx-ingress-controller   LoadBalancer   10.63.248.70   35.233.191.177   80:303
 `uaa.yourdomain.com`
 `*.uaa.yourdomain.com`
 
-* As of the time of this writing, you'll need to deploy the helm charts locally as the Ingress templates need some manual modifications (we are going to allow passing these values via values yaml soon but until then you'll need to do the manual edits). Download the chart files and extract them on the filesystem.
-
 * Make the following changes/additions in the Helm chart `values.yaml` to trigger the creation of the Ingress objects:
 
 ```
