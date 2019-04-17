@@ -18,9 +18,10 @@ The setup was HA with credhub and autoscaler enabled.
     * Memory: 8G    
     * Volume: 60 GiB(gp2)
 
-  * ### Nodes
+  * ### [Nodes](https://docs.google.com/spreadsheets/d/1jjEZnFQw-nA9UJrFNfcf-otQ-3eKHy3Bb6RR6cgPxms/edit#gid=594398653)
 
-  * ### Pods
+  * ### [Pods](https://docs.google.com/spreadsheets/d/1jjEZnFQw-nA9UJrFNfcf-otQ-3eKHy3Bb6RR6cgPxms/edit#gid=399554313)
+
 
 * ## AKS
   
@@ -31,9 +32,9 @@ The setup was HA with credhub and autoscaler enabled.
     * Memory: 28G    
     * Volume: 60 GiB(managed-premium)
 
-  * ### Nodes
+  * ### [Nodes](https://docs.google.com/spreadsheets/d/1jjEZnFQw-nA9UJrFNfcf-otQ-3eKHy3Bb6RR6cgPxms/edit#gid=1845921807)
 
-  * ### Pods
+  * ### [Pods](https://docs.google.com/spreadsheets/d/1jjEZnFQw-nA9UJrFNfcf-otQ-3eKHy3Bb6RR6cgPxms/edit#gid=746814384)
 
 * ## GKE
   
@@ -44,9 +45,9 @@ The setup was HA with credhub and autoscaler enabled.
     * Memory: 15G    
     * Volume: 60 GiB(standard)
 
-  * ### Nodes
+  * ### [Nodes](https://docs.google.com/spreadsheets/d/1jjEZnFQw-nA9UJrFNfcf-otQ-3eKHy3Bb6RR6cgPxms/edit#gid=1834013079)
 
-  * ### Pods
+  * ### [Pods](https://docs.google.com/spreadsheets/d/1jjEZnFQw-nA9UJrFNfcf-otQ-3eKHy3Bb6RR6cgPxms/edit#gid=932726712)
     
     
     
