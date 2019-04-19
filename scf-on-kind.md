@@ -293,7 +293,7 @@ EOF
 
 ```
 
-**NOTE:** make sure you have `auth: rbac` in the file above otherwise some components needed for Eirini won't be deployed correctly.
+**NOTE:** If you use `auth: none` in the file above some components for Eirini won't be deployed correctly.
 
 ## Create the eirini namespace [EIRINI]
 
