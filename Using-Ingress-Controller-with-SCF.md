@@ -81,6 +81,7 @@ helm upgrade nginx-ingress stable/nginx-ingress \
 
 ```
 UAA_PORT: 443
+UAA_PUBLIC_PORT: 443
 ...
 ingress:
   enabled: true
