@@ -376,3 +376,34 @@ EOF
 
 kind create cluster --config config-ha.yaml
 ```
+
+## Run scf compiled from sources in kind
+
+Kind can be used to deploy SCF compiled from sources. This can be useful to run tests, or a live-run on a particular set of changes when e.g. on the host VMs can't be used. 
+
+The main disadvantage of this solution is that the docker images built from the host machine are not available to the kind nodes, so we need to copy them manually after compiling them, example workflow:
+
+```bash
+# Assumes .envrc and custom variables are loaded
+# and kind configured as described so far 
+
+export DOMAIN="${container_ip}.nip.io"
+export VAGRANT_EXTERNAL_IP="${container_ip}"
+
+make vagrant-prep
+
+# After prep, copy images to kind cluster
+IFS=$'\n'
+for i in $(docker images -a)
+do
+    img=$(echo $i | awk '{ print $1 ":" $2 }')
+    if echo $img | grep -q $FISSILE_DOCKER_ORGANIZATION; then
+        echo "Loading $img to kind node"
+        ./kind load docker-image $img
+    fi
+done
+
+kubectl create namespace eirini
+
+make run-eirini
+```
