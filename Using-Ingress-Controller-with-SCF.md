@@ -12,7 +12,7 @@ On a public cloud platform SCF services can be deployed as load balanced service
 
 * Install the nginx Ingress Controller
   
-  `helm install --name nginx-ingress --namespace ingress stable/nginx-ingress --set rbac.create=true`
+  `helm install --name nginx-ingress --namespace ingress suse/nginx-ingress --set rbac.create=true`
 
   After a while an Ingress Controller service will be deployed with an external IP/hostname (IP on AKS/GKE, hostname on EKS)
 
@@ -60,7 +60,8 @@ It may be helpful to follow the Ingress Controller logs (`kubectl logs <IC-pod> 
 * Update the Ingress Controller to set up TCP forwarding (note this works only on the nginx Ingress Controller):
 
 ```
-helm upgrade nginx-ingress stable/nginx-ingress \
+helm upgrade nginx-ingress suse/nginx-ingress \
+  --reuse-values \
   --set "tcp.20000=scf/tcp-router-tcp-router-public:20000" \
   --set "tcp.20001=scf/tcp-router-tcp-router-public:20001" \
   --set "tcp.20002=scf/tcp-router-tcp-router-public:20002" \
