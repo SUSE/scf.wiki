@@ -11,6 +11,7 @@
 * Restarting a cluster might cause losing of your apps logs
 * Heapster needs to be installed (in some cases manually, e.g. AWS): is required to display apps metrics (CPU/RAM/DISK usage)
 * Air gapped environments or usage of manual certificates are not supported with Eirini
+* SCF from develop branch ships ``eirini-extensions`` and ``eirini-persi-broker``. See [Persistence with Eirini in SCF](https://github.com/SUSE/scf/wiki/Persistence-with-Eirini-in-SCF)
 
 ### scf-config-values
 
