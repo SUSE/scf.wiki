@@ -22,6 +22,8 @@ First, you need to create a cluster that:
 
 ## Update to support cgroup swap accounting
 
+**Note** These steps are only required if you are using diego. For eirini based deployments you can skip this section.
+
 First, make sure you've setup the cluster and that your `gcloud` CLI is configured correctly.
 
 In the commands below, make sure to replace `YOUR_CLUSTER_NAME` and `YOUR_CLUSTER_ZONE` with the appropriate values.
