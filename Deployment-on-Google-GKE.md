@@ -22,8 +22,8 @@ First, you need to create a cluster that:
 
 ## Update to support cgroup swap accounting
 
+***
 **Note** These steps are only required if you are using diego. For eirini based deployments you can skip this section.
-
 ***
 
 
