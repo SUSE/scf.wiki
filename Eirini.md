@@ -68,30 +68,12 @@ uaa.example.domain.tld        | uaa-public              | CNAME |
 *.uaa.example.domain.tld      | uaa-public              | CNAME |
 
 
-### Installing Heapster
+### Installing Metrics Server
 
----
-**Important:** Heapster is deprecated and has been archived/retired upstream (see https://github.com/kubernetes-retired/heapster for details). It is going to be replaced by metrics server (https://github.com/kubernetes-incubator/metrics-server) which is not working with eirini (yet).
+Depending on your cluster configuration, you might need to deploy [Metrics Server](https://github.com/kubernetes-incubator/metrics-server#kubernetes-metrics-server) if not already present.
+You can install the latest stable Metrics Server via helm:
 
----
-Depending on your cluster configuration, you might need to deploy Heapster if not already present.
-You can install the latest stable Heapster via helm:
+**Note:** `--kubelet-insecure-tls` is not recommended for production usage, but can be useful in test clusters with self-signed Kubelet serving certificates. For production use `--tls-private-key-file`.
 
 ```bash
-$> helm install --name heapster --namespace kube-system stable/heapster
-```
-(in which case you will probably need to change `env.EIRINI_KUBE_HEAPSTER_ADDRESS` in your `scf-config-values.yaml` file to match the default port of heapster [which is 8082](https://github.com/helm/charts/tree/master/stable/heapster#configuration))
-
-or you can deploy using the following 2 commands that take care of rbac as well (no additional configuration needed in the `scf-config-values.yaml` this way):
-
-```bash
-$> kubectl apply --filename https://raw.githubusercontent.com/kubernetes/heapster/master/deploy/kube-config/rbac/heapster-rbac.yaml
-```
-
-```bash
-$> kubectl apply --filename https://raw.githubusercontent.com/kubernetes/heapster/master/deploy/kube-config/standalone/heapster-controller.yaml
-```
-
-See also the [official heapster docs](https://github.com/helm/charts/tree/master/stable/heapster#quickstart) for reference
-
-**Note:** It will take a couple of minutes for the heapster metrics to be visible in the console or in `cf app <someapp>`.
+$> helm install stable/metrics-server --name=metrics-server --set args[0]="--kubelet-preferred-address-types=InternalIP" --set args[1]="--kubelet-insecure-tls"
