@@ -12,6 +12,7 @@
 * Heapster needs to be installed (in some cases manually, e.g. AWS): is required to display apps metrics (CPU/RAM/DISK usage)
 * Air gapped environments or usage of manual certificates are not supported with Eirini
 * SCF from develop branch ships ``eirini-extensions`` and ``eirini-persi-broker``. See [Persistence with Eirini in SCF](https://github.com/SUSE/scf/wiki/Persistence-with-Eirini-in-SCF)
+* Eirini won't work on Kubernetes environments running cri-o at this time
 
 ### scf-config-values
 
