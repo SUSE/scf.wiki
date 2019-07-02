@@ -319,9 +319,10 @@ SECRET=$(kubectl get pods --namespace uaa \
 CA_CERT="$(kubectl get secret $SECRET --namespace uaa \
 -o jsonpath="{.data['internal-ca-cert']}" | base64 --decode -)"
 
-helm install suse/cf --name susecf-scf --namespace scf \
+helm install helm/cf --name susecf-scf --namespace scf \
 --values scf-config-values.yaml \
 --set "secrets.UAA_CA_CERT=${CA_CERT}"
+
 watch kubectl get pods -n scf
 ```
 
