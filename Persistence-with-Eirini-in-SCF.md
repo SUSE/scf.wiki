@@ -7,7 +7,7 @@ The eirini-persi-broker is shipped in SCF along with Eirini, this component allo
 
 ## How it works
 
-To make a (native) persistent volume claim accessible to a Cloud Foundry application, we create a new service from a plan available in the Eirini persistence broker, and we associate it to the application. 
+To make a (native) persistent volume claim accessible to a Cloud Foundry application, we create a new service from a plan available in the Eirini persistence broker, and we associate it to the application.
 
 ## Persistence Setup
 
@@ -46,7 +46,7 @@ All the available parameters for a Plan are:
   id: "first-storageclass"
 
   # Display name of the plan
-  name: "default" 
+  name: "default"
 
   # Plan description
   description: "Eirini persistence broker"
@@ -54,7 +54,7 @@ All the available parameters for a Plan are:
   # Free or Paid tier
   free: true
 
-  # Kubernetes storage class 
+  # Kubernetes storage class
   kube_storage_class: "persistent_storageclass"
 
   # Default quota size
@@ -70,7 +70,7 @@ Fields:
 * **free**: Specify if the plan is a Free or a Paid tier (boolean)
 * **kube_storage_class**: Kubernetes Storage Class associated with the plan. _eirini-persi-broker_ will create _PersistentVolumeClaims_ from this Storage Class
 * **default_size**: Default quota size for services creation. Any service created from this plan will get a default quota (if not specified) from this value, it can be overridden when creating the service. _e.g._ to create a service which provides a 20MB of persistent volume ```cf create-service eirini-persi default eirini-persi-1-20M-quota -c '{"size": "20M"}'```
-  
+
 
 ## Test Persistence works
 
@@ -149,8 +149,8 @@ List all the ```PersistentVolumeClaim``` and verify that a new one was created:
 
 ```
 $> kubectl get pvc -n eirini
-NAME                                   STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE                                                                           
-f9d4b977-0b9e-4fcb-a92e-652bc77dd7e7   Bound    pvc-9960cc11-7895-11e9-afac-024267c84a6b   1Gi        RWO            persistent     6s                                                                            
+NAME                                   STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+f9d4b977-0b9e-4fcb-a92e-652bc77dd7e7   Bound    pvc-9960cc11-7895-11e9-afac-024267c84a6b   1Gi        RWO            persistent     6s
 
 ```
 
@@ -309,7 +309,7 @@ $> cf service-brokers
 # You should see eirini-persi
 
 $> cf enable-service-access eirini-persi
-$> cf marketplace -s eirini-persi 
+$> cf marketplace -s eirini-persi
 # Default plan should be available, based on the storageclass used for install
 
 # Each service corresponds to a volume mount for the app, in this case mounting 2 volumes:
@@ -320,7 +320,7 @@ $> cf bind-service dizzylizard eirini-persi-2
 
 
 $> cf start dizzylizard
-# If you ssh to the app you would see in the env VCAP_SERVICES 
+# If you ssh to the app you would see in the env VCAP_SERVICES
 # the paths in the container which gives you access to the volumes
 
 $> kubectl get pvc -n eirini
@@ -336,7 +336,7 @@ It is sufficient to only run ``make run-eirini``, and no need to tweak the confi
 
 ### Debugging
 
-[eirini-persi-broker](https://github.com/SUSE/eirini-persi-broker) and [eirini-extensions](https://github.com/SUSE/eirini-extensions) are the two components that together provides Persistence support to Eirini in SCF. 
+[eirini-persi-broker](https://github.com/SUSE/eirini-persi-broker) and [eirini-extensions](https://github.com/SUSE/eirini-extensions) are the two components that together provides Persistence support to Eirini in SCF.
 
 ```eirini-persi-broker```  is responsible of creating PersistentVolumeClaims, and ```eirini-extensions``` mutates Eirini application pods by binding volume mounts.
 
@@ -368,3 +368,39 @@ Logs are available in ```/var/vcap/sys/log/eirini-extensions``` and ```/var/vcap
 ```
 eirini/0:/# tail -f /var/vcap/sys/log/eirini-*/*.log
 ```
+
+
+### Known Issues
+
+Kubernetes fails to contact the `eirini-extensions` mutating webhook if they are set in `mandatory mode`. This will make any pod fail that is meant to be patched by eirini. An indication that this is happening is that any app being publishesd using `cf push` is creating timeouts.
+When running ```kubectl get events -n eirini``` lines of log containing
+
+`Job Warning FailedCreate job-controller Error creating: Internal error occured`
+
+are shown.
+
+#### Fix for a running cluster
+
+In order to trigger re-generation of the mutating webhook certificate, we have to delete the secrets and the associated mutating webhook:
+
+- run `kubectl delete secret eirini-extensions-webhook-server-cert -n eirini`
+- run `kubectl delete mutatingwebhookconfiguration eirini-x-mutating-hook-default`
+- connect to the `eirini-0` pod (`kubectl exec -it eirini-0 -n eirini /bin/bash`)
+- run `monit restart eirini-extensions`
+
+
+#### Fix on redeploy on an existing k8s (which had a scf deployed before):
+- In case of multiple re-deployments on the same cluster it can happen that old secrets are still present on the cluster. The eirinix library then tries to reuse those, resulting in a failed connection since the service will have a different IP-address.
+
+- Before redeploying run `kubectl get secrets -n eirini`, if there is an `eirini-x-setupcertificate` (the name may vary depending on the operator fingerprint set on the extension, see [https://godoc.org/github.com/SUSE/eirinix#ManagerOptions
+](https://godoc.org/github.com/SUSE/eirinix#ManagerOptions
+) for details) present, delete it using `kubectl delete secret eirini-x-setupcertificate -n eirini`
+
+  We need also to remove the older mutatingwebhook:
+    ```
+    $> kubectl get mutatingwebhookconfiguration
+    NAME                                     CREATED AT
+    eirini-x-mutating-hook-default   2019-06-10T08:55:30Z
+
+    $> kubectl delete mutatingwebhookconfiguration eirini-x-mutating-hook-default
+    ```
