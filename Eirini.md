@@ -9,7 +9,7 @@
 * ``eirini`` namespace should be available in kubernetes before deploying scf
 * Deploy Eirini using the ``cflinuxfs3`` as the default stack for now
 * ``cf ssh`` to apps doesn't work (yet, but it's possible to ssh via kubectl into the apps pods)
-* Restarting a cluster might cause losing of your apps logs
+* ~~Restarting a cluster might cause losing of your apps logs~~
 * Heapster needs to be installed (in some cases manually, e.g. AWS): is required to display apps metrics (CPU/RAM/DISK usage)
 * Air gapped environments or usage of manual certificates are not supported with Eirini
 * SCF from develop branch ships ``eirini-extensions`` and ``eirini-persi-broker``. See [Persistence with Eirini in SCF](https://github.com/SUSE/scf/wiki/Persistence-with-Eirini-in-SCF)
