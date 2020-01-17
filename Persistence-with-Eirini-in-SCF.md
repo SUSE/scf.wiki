@@ -1,7 +1,5 @@
 # Persistence volume support with Eirini in SCF
 
-# Note: Applies to builds only from develop branch
-
 The eirini-persi-broker is shipped in SCF along with Eirini, this component allows to map Kubernetes StorageClasses as broker plans in Cloud Foundry.
 
 
