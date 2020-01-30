@@ -168,3 +168,36 @@ The Eirini registry running in the `bits` pod uses a `nodePort` service. It uses
 ### `UAA_CA_CERT`
 
 Starting with CAP-1.5.2 you no longer need to set `UAA_CA_CERT` when using an external UAA with a cert signed by a well known CA.  It is only needed when you use an external UAA with either a secret-generator generated cert, or a self-signed cert.
+
+
+## External Database
+
+SCF can be configured to use an external database. This must be configured during the initial installation and cannot be changed afterwards.
+
+### database-seeder
+
+The `database-seeder` runs during installation and created databases inside the service for the various clients (cloud controller, diego, uaa, etc). It uses these configuration variables:
+
+`DB_EXTERNAL_HOST`: Hostname for an external database server to use for the CF-internal databases. If not set, the internal database is used and the remaining `DB_EXTERNAL_*` variables are ignored.
+
+`DB_EXTERNAL_PORT`: Port for an external database server to use for the CF-internal databases. Default: `3306`.
+
+`DB_EXTERNAL_SSL_MODE`: Use TLS configuration for the external database server. Default: `false`. XXX Should be switched to `true`.
+
+`DB_EXTERNAL_USER`: Administrator user name for an external database server; this is required to create the necessary databases.
+
+`DB_EXTERNAL_PASSWORD`: Administrator password for an external database server; this is required to create the necessary databases.
+
+The user and password are only used by the seeder to create the databases. All clients will then use database specific usernames and passwords.
+
+### credhub
+
+`CREDHUB_DB_CA_CERT`: CA trusted for making TLS connections to targeted database server.
+
+`CREDHUB_DB_HOST_VALIDATION`: Enables hostname verification for TLS connections to targeted database server. Default: `true`.
+
+`CREDHUB_DB_REQUIRE_TLS`: Requires only TLS connections to targeted database server. Default: `true`.
+
+### uaa
+
+`UAADB_TLS`: Use TLS connection for UAA database. Valid options are: `enabled` (use TLS with full certificate validation),      `enabled_skip_hostname_validation` (use TLS but skip validation of common and alt names in the host certificate), `enabled_skip_all_validation` (use TLS but do not validate anything about the host certificate), and `disabled` (do not use TLS). Default: `enabled`.
