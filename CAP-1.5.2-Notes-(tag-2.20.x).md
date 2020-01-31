@@ -180,6 +180,8 @@ The `database-seeder` runs during installation and created databases inside the 
 
 `env.DB_EXTERNAL_HOST`: Hostname for an external database server to use for the CF-internal databases. If not set, the internal database is used and the remaining `DB_EXTERNAL_*` variables are ignored.
 
+`env.DB_EXTERNAL_USER_HOST_SUFFIX`: A suffix that has to be appended to every user name for the external database; usually '@host'. Empty by default.
+
 `env.DB_EXTERNAL_PORT`: Port for an external database server to use for the CF-internal databases. Default: `3306`.
 
 `env.DB_EXTERNAL_SSL_MODE`: SSL configuration for the external database server. Valid values: `false`, `skip-verify`, `preferred`, and `true`. Default: `true`.
