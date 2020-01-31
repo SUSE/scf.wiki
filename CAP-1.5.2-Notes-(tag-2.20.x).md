@@ -178,26 +178,26 @@ SCF can be configured to use an external database. This must be configured durin
 
 The `database-seeder` runs during installation and created databases inside the service for the various clients (cloud controller, diego, uaa, etc). It uses these configuration variables:
 
-`DB_EXTERNAL_HOST`: Hostname for an external database server to use for the CF-internal databases. If not set, the internal database is used and the remaining `DB_EXTERNAL_*` variables are ignored.
+`env.DB_EXTERNAL_HOST`: Hostname for an external database server to use for the CF-internal databases. If not set, the internal database is used and the remaining `DB_EXTERNAL_*` variables are ignored.
 
-`DB_EXTERNAL_PORT`: Port for an external database server to use for the CF-internal databases. Default: `3306`.
+`env.DB_EXTERNAL_PORT`: Port for an external database server to use for the CF-internal databases. Default: `3306`.
 
-`DB_EXTERNAL_SSL_MODE`: Use TLS configuration for the external database server. Default: `false`. XXX Should be switched to `true`.
+`env.DB_EXTERNAL_SSL_MODE`: SSL configuration for the external database server. Valid values: `false`, `skip-verify`, `preferred`, and `true`. Default: `true`.
 
-`DB_EXTERNAL_USER`: Administrator user name for an external database server; this is required to create the necessary databases.
+`env.DB_EXTERNAL_USER`: Administrator user name for an external database server; this is required to create the necessary databases.
 
-`DB_EXTERNAL_PASSWORD`: Administrator password for an external database server; this is required to create the necessary databases.
+`secrets.DB_EXTERNAL_PASSWORD`: Administrator password for an external database server; this is required to create the necessary databases.
 
 The user and password are only used by the seeder to create the databases. All clients will then use database specific usernames and passwords.
 
 ### credhub
 
-`CREDHUB_DB_CA_CERT`: CA trusted for making TLS connections to targeted database server.
+`secrets.CREDHUB_DB_CA_CERT`: CA trusted for making TLS connections to targeted database server.
 
-`CREDHUB_DB_HOST_VALIDATION`: Enables hostname verification for TLS connections to targeted database server. Default: `true`.
+`env.CREDHUB_DB_HOST_VALIDATION`: Enables hostname verification for TLS connections to targeted database server. Default: `true`.
 
-`CREDHUB_DB_REQUIRE_TLS`: Requires only TLS connections to targeted database server. Default: `true`.
+`env.CREDHUB_DB_REQUIRE_TLS`: Requires only TLS connections to targeted database server. Default: `true`.
 
 ### uaa
 
-`UAADB_TLS`: Use TLS connection for UAA database. Valid options are: `enabled` (use TLS with full certificate validation),      `enabled_skip_hostname_validation` (use TLS but skip validation of common and alt names in the host certificate), `enabled_skip_all_validation` (use TLS but do not validate anything about the host certificate), and `disabled` (do not use TLS). Default: `enabled`.
+`env.UAADB_TLS`: Use TLS connection for UAA database. Valid options are: `enabled` (use TLS with full certificate validation),      `enabled_skip_hostname_validation` (use TLS but skip validation of common and alt names in the host certificate), `enabled_skip_all_validation` (use TLS but do not validate anything about the host certificate), and `disabled` (do not use TLS). Default: `enabled`.
