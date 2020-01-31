@@ -186,7 +186,7 @@ The `database-seeder` runs during installation and created databases inside the 
 
 `env.DB_EXTERNAL_SSL_MODE`: SSL configuration for the external database server. Valid values: `false`, `skip-verify`, `preferred`, and `true`. Default: `true`.
 
-`env.DB_EXTERNAL_USER`: Administrator user name for an external database server; this is required to create the necessary databases.
+`env.DB_EXTERNAL_USER`: Administrator user name for an external database server; this is required to create the necessary databases. `DB_EXTERNAL_USER_HOST_SUFFIX` will be appended to this user name, so this variable should include just the user name without the host suffix.
 
 `secrets.DB_EXTERNAL_PASSWORD`: Administrator password for an external database server; this is required to create the necessary databases.
 
